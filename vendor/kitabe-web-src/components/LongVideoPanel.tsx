@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { videoErrorText } from '../utils/videoErrorText';
+import { SiteErrorList, type SiteError } from './SiteErrorList';
 
 type LongVideo = {
   id: string;
@@ -17,7 +18,7 @@ type LongVideo = {
   durationSec: number | null;
   script: string | null;
   warnings: { place: string; sentence: string; why: string }[];
-  siteErrors: { place: string; wrong: string; right: string; url: string }[];
+  siteErrors: SiteError[];
 };
 
 type Api = (path: string, init?: RequestInit) => Promise<{ data?: unknown }>;
@@ -124,16 +125,7 @@ export function LongVideoPanel({ api }: { api: Api }) {
             </div>
           ) : null}
           {v.siteErrors.length > 0 ? (
-            <details>
-              <summary>Site metinlerinde yanlış olabilecek bilgiler ({v.siteErrors.length})</summary>
-              <ul>
-                {v.siteErrors.map((e, i) => (
-                  <li key={i}>
-                    {e.place}: “{e.wrong}” yerine “{e.right}” (<a href={e.url} target="_blank" rel="noreferrer">kaynak</a>)
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <SiteErrorList errors={v.siteErrors} request={(path) => api(`/long/${v.id}/site-errors${path}`, { method: 'POST' })} onChange={load} />
           ) : null}
           {v.script ? (
             <details>
