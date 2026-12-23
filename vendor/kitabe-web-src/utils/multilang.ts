@@ -7,7 +7,9 @@ export const getLocalizedText = (
   if (!field) return '';
   if (typeof field === 'string') return field;
   if (typeof field === 'object') {
-    return field[language] || field.tr || '';
+    // Kullanıcı önerilerinde iç içe nesne gelebilir; metin olmayan değer sayfayı çökertir.
+    const text = field[language] || field.tr;
+    return typeof text === 'string' ? text : '';
   }
   return '';
 };

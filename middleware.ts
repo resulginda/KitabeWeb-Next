@@ -155,15 +155,20 @@ function redactPathToken(pathname: string): string {
   return pathname.replace(/^\/(reset-password|verify-email)\/[^/]+/, '/$1/***');
 }
 
+/** Desenler doğrusal kalmalı: referer'ı ziyaretçi belirler, yavaş bir regex bütün siteyi durdurur. */
+function redactedReferer(referer: string): string {
+  return referer
+    .slice(0, 500)
+    .replace(/\/(reset-password|verify-email)\/[^/?#]+/, '/$1/***')
+    .replace(/([?&])([^?&=]*)=[^?&]*/g, (all, sep, key) => (SENSITIVE_PARAM.test(key) ? `${sep}${key}=***` : all));
+}
+
 /** Eski nginx access log'unun yerine: IP, istek, referer ve user-agent stdout'a. */
 function logRequest(request: NextRequest, pathname: string) {
   if (UNLOGGED_ASSET.test(pathname)) return;
   if (request.headers.has('next-router-prefetch')) return;
   const search = redactedSearch(request.nextUrl.searchParams);
-  const referer = (request.headers.get('referer') || '-').replace(
-    /([?&][^=&]*(?:token|code|pass|secret|key|email|auth)[^=&]*=)[^&]*/gi,
-    '$1***'
-  );
+  const referer = redactedReferer(request.headers.get('referer') || '-');
   const ua = request.headers.get('user-agent') || '-';
   console.log(
     `[req] ${clientIp(request)} ${request.method} ${redactPathToken(pathname)}${search} "${referer}" "${ua}"`

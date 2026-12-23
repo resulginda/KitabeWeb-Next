@@ -85,7 +85,7 @@ export default function AdminContactFormsPage() {
             </div>
             <div className="kb-admin-card-meta">{item.mail}</div>
             <div className="kb-admin-card-meta">
-              {(konuLabels as Record<string, string>)[item.konu] || item.konu} • {formattedDate}
+              {Object.hasOwn(konuLabels, item.konu) ? konuLabels[item.konu as keyof typeof konuLabels] : item.konu} • {formattedDate}
             </div>
             <div className="kb-admin-card-body">{item.mesaj}</div>
             {!item.read && (
