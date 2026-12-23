@@ -5,6 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { apiFetch } from '../utils/apiClient';
 import { getLocalizedText } from '../utils/multilang';
 import { PageShell } from '../components/PageShell';
+import { SuggestionChanges } from '../components/SuggestionChanges';
 
 interface PlaceSuggestion {
   id: string;
@@ -14,6 +15,7 @@ interface PlaceSuggestion {
   changes: any;
   userId: string;
   createdAt: any;
+  updatedAt?: string;
 }
 
 function mergeSuggestionsByDate(a: PlaceSuggestion[], b: PlaceSuggestion[]): PlaceSuggestion[] {
@@ -117,7 +119,7 @@ const EditorPanelPage = () => {
     try {
       const res = await apiFetch(`/api/place-suggestions/${suggestion.id}/editor-approve`, {
         method: 'PATCH',
-        body: JSON.stringify({}),
+        body: JSON.stringify({ reviewedAt: suggestion.updatedAt }),
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
@@ -256,68 +258,7 @@ const EditorPanelPage = () => {
                     : getLocalizedText(selectedSuggestion.changes.name, currentLanguage))
                 : (t('suggestion.unnamedPlace') || 'İsimsiz')}
             </h2>
-            <div className="modal-details">
-              <p>
-                <strong>{t('suggestion.city') || 'İl'}:</strong>{' '}
-                {selectedSuggestion.changes?.city 
-                  ? (typeof selectedSuggestion.changes.city === 'string' 
-                      ? selectedSuggestion.changes.city 
-                      : getLocalizedText(selectedSuggestion.changes.city, currentLanguage))
-                  : '-'}
-              </p>
-              <p>
-                <strong>{t('suggestion.district') || 'İlçe'}:</strong>{' '}
-                {selectedSuggestion.changes?.district 
-                  ? (typeof selectedSuggestion.changes.district === 'string' 
-                      ? selectedSuggestion.changes.district 
-                      : getLocalizedText(selectedSuggestion.changes.district, currentLanguage))
-                  : '-'}
-              </p>
-              <p>
-                <strong>{t('suggestion.description') || 'Açıklama'}:</strong>{' '}
-                {selectedSuggestion.changes?.description 
-                  ? (typeof selectedSuggestion.changes.description === 'string' 
-                      ? selectedSuggestion.changes.description 
-                      : getLocalizedText(selectedSuggestion.changes.description, currentLanguage))
-                  : '-'}
-              </p>
-              {selectedSuggestion.changes?.story && (
-                <p>
-                  <strong>{t('suggestion.story') || 'Hikâye'}:</strong>{' '}
-                  {typeof selectedSuggestion.changes.story === 'string' 
-                    ? selectedSuggestion.changes.story 
-                    : getLocalizedText(selectedSuggestion.changes.story, currentLanguage)}
-                </p>
-              )}
-              {selectedSuggestion.changes?.period && (
-                <p>
-                  <strong>{t('suggestion.period') || 'Dönem'}:</strong>{' '}
-                  {typeof selectedSuggestion.changes.period === 'string' 
-                    ? selectedSuggestion.changes.period 
-                    : getLocalizedText(selectedSuggestion.changes.period, currentLanguage)}
-                </p>
-              )}
-              {selectedSuggestion.changes?.category && (
-                <p>
-                  <strong>{t('suggestion.categories') || 'Kategoriler'}:</strong>{' '}
-                  {Array.isArray(selectedSuggestion.changes.category) 
-                    ? selectedSuggestion.changes.category.join(', ')
-                    : (typeof selectedSuggestion.changes.category === 'string'
-                        ? selectedSuggestion.changes.category
-                        : '-')}
-                </p>
-              )}
-              {selectedSuggestion.changes?.visitTips && Array.isArray(selectedSuggestion.changes.visitTips) && selectedSuggestion.changes.visitTips.length > 0 && (
-                <div>
-                  <strong>{t('suggestion.visitTips') || 'Ziyaret İpuçları'}:</strong>
-                  <ul>
-                    {selectedSuggestion.changes.visitTips.map((tip: string, idx: number) => (
-                      <li key={idx}>{tip}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
+            <SuggestionChanges changes={selectedSuggestion.changes} />
             <div className="modal-actions">
               <button className="close-btn" onClick={() => setSelectedSuggestion(null)}>
                 {t('common.close') || 'Kapat'}

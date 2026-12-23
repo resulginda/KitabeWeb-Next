@@ -22,6 +22,7 @@ import {
   parsePlaceSubCategories,
 } from '../utils/adminCategoryUtils';
 import { PageShell } from '../components/PageShell';
+import { SuggestionChanges } from '../components/SuggestionChanges';
 import { useCategories } from '../contexts/CategoriesContext';
 import type { Place } from '../types/place';
 import './AdminPanelPage.css';
@@ -38,6 +39,7 @@ interface PlaceSuggestion {
   userId?: string;
   createdBy?: { id?: string; name?: string; email?: string };
   createdAt?: string;
+  updatedAt?: string;
 }
 
 type MultilingualField = { tr?: string; en?: string; ru?: string; ar?: string };
@@ -154,6 +156,7 @@ const AdminPanelPage = () => {
             userId: (row.createdBy as { id?: string })?.id,
             createdBy: row.createdBy as PlaceSuggestion['createdBy'],
             createdAt: row.createdAt as string | undefined,
+            updatedAt: row.updatedAt as string | undefined,
           }))
         );
       }
@@ -720,7 +723,7 @@ const AdminPanelPage = () => {
     try {
       const res = await apiFetch(`/api/place-suggestions/${suggestion.id}/admin-approve`, {
         method: 'PATCH',
-        body: JSON.stringify({}),
+        body: JSON.stringify({ reviewedAt: suggestion.updatedAt }),
       });
       const out = await res.json();
       if (!res.ok || !out.success) {
@@ -1566,6 +1569,10 @@ const AdminPanelPage = () => {
                     <h3>{name}</h3>
                     <p>{city}</p>
                     <p className="suggestion-type">{type}</p>
+                    <details>
+                      <summary>{t('common.details') || 'Detaylar'}</summary>
+                      <SuggestionChanges changes={suggestion.changes} />
+                    </details>
                   </div>
                   <div className="suggestion-actions">
                     <button className="approve-btn" onClick={() => handleApproveSuggestion(suggestion)}>

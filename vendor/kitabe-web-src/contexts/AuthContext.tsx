@@ -383,12 +383,14 @@ if (json?.success) return { success: true, msg: json.message ?? 'Şifreniz günc
         body: JSON.stringify({ oldPassword, newPassword }),
       });
       const text = await res.text();
-      let json: { success?: boolean; message?: string } | null = null;
+      let json: { success?: boolean; message?: string; token?: string } | null = null;
       try {
         json = text?.trim().startsWith('{') ? JSON.parse(text) : null;
       } catch {
         return { success: false, msg: 'Sunucu yanıtı işlenemedi.' };
       }
+      // Şifre değişince eski oturumlar kapanır; bu oturum yeni anahtarla sürer
+      if (json?.token) setStoredToken(json.token);
       if (json?.success) return { success: true, msg: json.message ?? 'Şifre güncellendi.' };
       return { success: false, msg: json?.message ?? 'Şifre güncellenemedi.' };
     } catch (e: unknown) {

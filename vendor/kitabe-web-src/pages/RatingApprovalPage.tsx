@@ -45,7 +45,8 @@ const RatingApprovalPage = () => {
     try {
       const res = await fetch(`${API_BASE_URL}/api/ratings/${ratingId}/approve`, {
         method: 'PATCH',
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ reviewedAt: item.updatedAt }),
       });
       const data = await res.json();
       if (!data.success) throw new Error(data.message || 'Onaylama başarısız');
