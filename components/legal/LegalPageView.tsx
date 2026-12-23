@@ -3,6 +3,7 @@ import type { Locale } from '@/lib/places';
 import { LOCALES } from '@/lib/places';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ContactFormClient } from '@/components/legal/ContactFormClient';
+import { ContactEmail } from '@/components/ContactEmail';
 import {
   LEGAL_DOC_LABELS,
   LEGAL_DOCS,
@@ -11,13 +12,15 @@ import {
   type LegalPageContent,
 } from '@/lib/legal/types';
 
-const URL_PATTERN = /(https?:\/\/[^\s,;)]+)/g;
+const LINK_PATTERN = /(https?:\/\/[^\s,;)]+|info@kitabe\.org)/g;
 
 function Linkified({ text }: { text: string }) {
   return (
     <>
-      {text.split(URL_PATTERN).map((part, i) =>
-        i % 2 === 1 ? (
+      {text.split(LINK_PATTERN).map((part, i) =>
+        part === 'info@kitabe.org' ? (
+          <ContactEmail key={i} />
+        ) : i % 2 === 1 ? (
           <a key={i} href={part} target="_blank" rel="noopener noreferrer">
             {part.replace(/^https?:\/\//, '')}
           </a>

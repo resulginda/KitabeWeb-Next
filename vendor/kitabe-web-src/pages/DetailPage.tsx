@@ -563,7 +563,7 @@ const DetailPage = ({
             <a href="/app" className="kb-detail-app-promo">
               <div className="kb-detail-app-promo-head">
                 <span className="kb-detail-app-promo-icon" aria-hidden>
-                  <img src="/app-icon.png" alt="" width={40} height={40} decoding="async" />
+                  <img src="/icon-180.png" alt="" width={40} height={40} decoding="async" />
                 </span>
                 <strong className="kb-detail-app-promo-title">
                   {t('detail.downloadAppTitle', { defaultValue: 'Kitabe Mobil Uygulaması' })}
@@ -596,7 +596,7 @@ const DetailPage = ({
 
             <a href="/app" className="kb-detail-app-promo kb-detail-app-promo-mobile">
               <span className="kb-detail-app-promo-icon" aria-hidden>
-                <img src="/app-icon.png" alt="" width={40} height={40} decoding="async" />
+                <img src="/icon-180.png" alt="" width={40} height={40} decoding="async" />
               </span>
               <div className="kb-detail-app-promo-body">
                 <strong>{t('detail.openInAppTitle')}</strong>
@@ -607,7 +607,7 @@ const DetailPage = ({
 
             <div className="kb-detail-section">
               <h2>
-                <span className="material-icons">description</span>
+                <span className="material-icons" data-icon="description" aria-hidden />
                 {t('place.description')}
               </h2>
               <p>{description}</p>
@@ -616,7 +616,7 @@ const DetailPage = ({
             {story && (
               <div className="kb-detail-section">
                 <h2>
-                  <span className="material-icons">auto_stories</span>
+                  <span className="material-icons" data-icon="auto_stories" aria-hidden />
                   {t('place.story')}
                 </h2>
                 <p>{story}</p>
@@ -626,7 +626,7 @@ const DetailPage = ({
             {visitTips.length > 0 && (
               <div className="kb-detail-section">
                 <h2>
-                  <span className="material-icons">tips_and_updates</span>
+                  <span className="material-icons" data-icon="tips_and_updates" aria-hidden />
                   {t('place.visitTips')}
                 </h2>
                 <ul>
@@ -640,7 +640,7 @@ const DetailPage = ({
             <div className="kb-detail-section">
               <div className="kb-detail-section-header">
                 <h2 style={{ margin: 0 }}>
-                  <span className="material-icons">star</span>
+                  <span className="material-icons" data-icon="star" aria-hidden />
                   {t('detail.ratings')}
                 </h2>
                 {ratingSummary && (
@@ -690,7 +690,7 @@ const DetailPage = ({
 
             <div className="kb-detail-section">
               <h2>
-                <span className="material-icons">map</span>
+                <span className="material-icons" data-icon="map" aria-hidden />
                 {t('place.location')}
               </h2>
               {hasValidCoordinates ? (
@@ -738,7 +738,7 @@ const DetailPage = ({
             <div className="kb-detail-section" style={{ padding: 'var(--gap-md)' }}>
               <div className="kb-detail-section-header">
                 <h2 style={{ margin: 0, fontSize: '0.9375rem' }}>
-                  <span className="material-icons">photo_library</span>
+                  <span className="material-icons" data-icon="photo_library" aria-hidden />
                   {t('detail.photos')}
                 </h2>
                 {kullanici && (

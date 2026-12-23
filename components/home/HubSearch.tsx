@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { trackEvent } from '@/lib/analytics';
 
 type Kind = 0 | 1 | 2 | 3;
 type RawEntry = [Kind, string, string, string, number, string?];
@@ -95,7 +96,17 @@ export function HubSearch({
   const kindLabel = (kind: Kind) =>
     kind === 0 ? labels.city : kind === 1 ? labels.district : kind === 2 ? labels.category : labels.place;
 
+  /** Sonuçsuz aramalar da ölçülür: hangi yerlerin eksik olduğunu gösterir. */
+  const trackSearch = (entry: Entry | undefined) => {
+    if (!entries || !query.trim()) return;
+    trackEvent('search', {
+      search_term: query.trim().slice(0, 60),
+      search_result: entry?.name ?? 'none',
+    });
+  };
+
   const go = (entry: Entry | undefined) => {
+    trackSearch(entry);
     if (entry) window.location.assign(entry.href);
   };
 
@@ -165,7 +176,10 @@ export function HubSearch({
                   aria-selected={i === active}
                   className={i === active ? 'is-active' : undefined}
                 >
-                  <a href={entry.href} onMouseDown={(e) => e.preventDefault()} onClick={() => setOpen(false)}>
+                  <a href={entry.href} onMouseDown={(e) => e.preventDefault()} onClick={() => {
+                      trackSearch(entry);
+                      setOpen(false);
+                    }}>
                     <span className={`hub-search-kind hub-search-kind--${entry.kind}`}>{kindLabel(entry.kind)}</span>
                     <span className="hub-search-text">
                       <span className="hub-search-name">{entry.name}</span>

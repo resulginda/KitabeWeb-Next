@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { LegalPageView } from '@/components/legal/LegalPageView';
+import { LocaleScope } from '@/components/LocaleScope';
 import { getLegalPageContent } from '@/lib/legal';
 import { LEGAL_DOCS, type LegalDoc } from '@/lib/legal/types';
 import { LOCALES, type Locale } from '@/lib/places';
@@ -58,5 +59,9 @@ export default async function LegalDocPage({ params }: Props) {
   const content = getLegalPageContent(legalDoc, loc);
   if (!content) notFound();
 
-  return <LegalPageView locale={loc} doc={legalDoc} content={content} />;
+  return (
+    <LocaleScope locale={loc}>
+      <LegalPageView locale={loc} doc={legalDoc} content={content} />
+    </LocaleScope>
+  );
 }

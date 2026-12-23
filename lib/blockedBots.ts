@@ -2,14 +2,14 @@
  * Ziyaretçi getirmeyen veri toplama / AI / SEO scrapers.
  * Googlebot, bingbot, Applebot, Yandex, facebookexternalhit, meta-webindexer
  * SERBEST — paylaşım önizlemesi ve arama için gerekli.
+ * OAI-SearchBot ve ChatGPT-User da serbest: ChatGPT aramasında çıkmak ve bağlantımızın
+ * açılabilmesi için. Model eğitimi botları (GPTBot, ClaudeBot, CCBot...) kapalı kalır.
  */
 export const BLOCKED_BOTS = [
   // AI / LLM crawlers
   'GPTBot',
   'ClaudeBot',
   'CCBot',
-  'OAI-SearchBot',
-  'ChatGPT-User',
   'Google-Extended',
   'anthropic-ai',
   'Bytespider',

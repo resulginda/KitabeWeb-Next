@@ -5,6 +5,7 @@ import { LocaleHubPage } from '@/components/LocaleHubPage';
 import { hubLcpImage, hubLcpSrcSet } from '@/lib/hubLcpImage';
 import { LOCALES, type Locale } from '@/lib/places';
 import { DEFAULT_OG, SITE_URL } from '@/lib/og';
+import { buildHomeJsonLd, serializeJsonLd } from '@/lib/seo';
 import '../seo-pages.css';
 import '../hub-home.css';
 
@@ -12,22 +13,22 @@ const META: Record<Locale, { title: string; description: string }> = {
   tr: {
     title: 'Türkiye\'de Gezilecek Yerler | Kitabe',
     description:
-      'İstanbul, Antalya, İzmir ve 81 ilde gezilecek yerler rehberi. Müzeler, antik kentler, kaleler ve doğal güzellikler — Kitabe.',
+      '81 ilde gezilecek müzeler, antik kentler, kaleler ve doğal güzellikler. Her yer için harita, fotoğraf, kısa tarihçe ve ziyaret ipuçları Kitabe\'de.',
   },
   en: {
     title: 'Things to Do in Turkey | Kitabe',
     description:
-      'Travel guide to cultural heritage across Turkey — museums, ancient cities, castles and natural wonders in all 81 provinces, with maps and stories.',
+      'Museums, ancient cities, castles and natural wonders in all 81 provinces of Turkey, with maps, photos, short histories and visiting tips.',
   },
   ru: {
     title: 'Достопримечательности Турции | Kitabe',
     description:
-      'Путеводитель по культурному наследию Турции — музеи, античные города, крепости и природные красоты во всех 81 провинциях, с картами и историями.',
+      'Музеи, античные города, крепости и природные красоты во всех 81 провинциях Турции: карта, фотографии, краткая история и советы для посещения.',
   },
   ar: {
     title: 'أماكن للزيارة في تركيا | Kitabe',
     description:
-      'دليل التراث الثقافي في تركيا — متاحف ومدن أثرية وقلاع وعجائب طبيعية في جميع الولايات الـ81، مع الخرائط والقصص ونصائح الزيارة.',
+      'متاحف ومدن أثرية وقلاع وعجائب طبيعية في جميع الولايات التركية الـ81، مع الخرائط والصور ونبذة تاريخية ونصائح للزيارة.',
   },
 };
 
@@ -95,6 +96,10 @@ export default async function LocaleRootPage({
   return (
     <HubStaticChrome locale={loc}>
       <div className="page-container">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildHomeJsonLd(loc, META[loc].description)) }}
+        />
         <link
           rel="preload"
           as="image"

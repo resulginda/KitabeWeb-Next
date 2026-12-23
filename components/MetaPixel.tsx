@@ -14,6 +14,7 @@ export function MetaPixel() {
             try {
               if (/^\\/(reset-password|verify-email)/.test(location.pathname)) return;
               var ua = navigator.userAgent || '';
+              try { if (localStorage.getItem('kitabe_ga_optout') === '1') return; } catch (e) {}
               if (navigator.webdriver) return;
               if (/bot|crawler|spider|slurp|Keenable|ExaSearch|HeadlessChrome|PhantomJS|Puppeteer|Playwright|Scrapy|python-requests|Bytespider|GPTBot|ClaudeBot|CCBot|OAI-SearchBot|Amzn-SearchBot/i.test(ua)) return;
               !function(f,b,e,v,n,t,s)

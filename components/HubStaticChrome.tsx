@@ -16,7 +16,7 @@ const BOTTOM_ITEMS: { id: NavItemId; href: string; label: keyof (typeof HUB_HEAD
   { id: 'account', href: '/account', label: 'bottomAccount' },
 ];
 
-/** Hub (/tr â€¦) â€” istemci JS yok; PageSpeed iÃ§in statik header + alt nav */
+/** Hub (/tr …) — istemci JS yok; PageSpeed için statik header + alt nav */
 export function HubStaticChrome({
   locale,
   children,
@@ -77,7 +77,7 @@ export function HubStaticChrome({
           <div className="site-header-actions hub-static-lang">
             <details className="hub-lang-dropdown">
               <summary className="hub-lang-trigger">
-                {locale.toUpperCase()} <span aria-hidden>â–¾</span>
+                {locale.toUpperCase()} <span aria-hidden>▾</span>
               </summary>
               <ul className="hub-lang-menu">
                 {LOCALES.map((code) => (

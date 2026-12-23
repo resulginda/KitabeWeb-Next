@@ -54,6 +54,7 @@
 
 .hub-hero h1 {
   margin: 0.45rem 0 0.75rem;
+  color: #fff;
   font-size: clamp(2rem, 4.5vw, 3.1rem);
   font-weight: 800;
   line-height: 1.12;

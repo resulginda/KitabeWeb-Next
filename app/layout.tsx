@@ -3,6 +3,7 @@ import './globals.css';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import { MetaPixel } from '@/components/MetaPixel';
 import AppBanner from '@/components/AppBanner';
+import { AppLinkHandler } from '@/components/AppLinkHandler';
 import { DEFAULT_OG, SITE_URL } from '@/lib/og';
 import { siteFontClassName } from '@/lib/siteFonts';
 import { HUB_CRITICAL_CSS } from '@/lib/hubCriticalCss';
@@ -52,7 +53,7 @@ const SW_KILL_SCRIPT = `(function(){if('serviceWorker' in navigator){navigator.s
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr" className={siteFontClassName}>
+    <html lang="tr" className={siteFontClassName} suppressHydrationWarning>
       <head>
         <style
           dangerouslySetInnerHTML={{
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MetaPixel />
         {children}
         <AppBanner />
+        <AppLinkHandler />
       </body>
     </html>
   );

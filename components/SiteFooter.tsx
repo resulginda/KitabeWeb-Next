@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Locale } from '@/lib/places';
 import { legalPath } from '@/lib/legal/types';
+import { ContactEmail } from '@/components/ContactEmail';
 
 const COPY: Record<
   Locale,
@@ -53,7 +54,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <Link href={legalPath(locale, 'terms')}>{t.terms}</Link>
           <Link href={legalPath(locale, 'contact')}>{t.contact}</Link>
         </nav>
-        <p className="site-footer-copy">© {year} Kitabe · info@kitabe.org</p>
+        <p className="site-footer-copy">© {year} Kitabe · <ContactEmail /></p>
       </div>
     </footer>
   );

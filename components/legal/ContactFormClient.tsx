@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Locale } from '@/lib/places';
 import { CONTACT_UI } from '@/lib/legal';
+import { ContactEmail } from '@/components/ContactEmail';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.kitabe.org';
 
@@ -107,7 +108,7 @@ export function ContactFormClient({ locale }: { locale: Locale }) {
       {status === 'ok' && <p className="legal-contact-msg legal-contact-msg--ok">{t.success}</p>}
       {status === 'err' && <p className="legal-contact-msg legal-contact-msg--err">{t.error}</p>}
       <p className="legal-contact-email">
-        <a href="mailto:info@kitabe.org">info@kitabe.org</a>
+        <ContactEmail link />
       </p>
     </form>
   );

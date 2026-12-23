@@ -1,0 +1,24 @@
+# Kitabe
+
+> Kitabe (https://kitabe.org) is a free guide to Turkey's cultural heritage: museums, ancient cities, castles, mosques, historic buildings and natural sites in all 81 provinces. Content is available in Turkish, English, Russian and Arabic.
+
+Each place page has a location, photos where available, a description, a short history and visiting tips. City pages list places and can be narrowed by district and category. Opening hours and ticket prices change, so check official sources for those.
+
+## Start here
+
+- [Turkish](https://kitabe.org/tr): Türkiye'de gezilecek yerler
+- [English](https://kitabe.org/en): Things to do in Turkey
+- [Russian](https://kitabe.org/ru): Достопримечательности Турции
+- [Arabic](https://kitabe.org/ar): أماكن للزيارة في تركيا
+
+## URL structure
+
+- Place page: https://kitabe.org/{language}/{city}/{place}
+- City list: https://kitabe.org/tr/{city}/kesfet, https://kitabe.org/en/{city}/explore
+- [Sitemap](https://kitabe.org/sitemap.xml): every place and list page
+
+## About
+
+- [About Kitabe](https://kitabe.org/legal/en/about)
+- [Contact and corrections](https://kitabe.org/legal/en/contact)
+- [Mobile app](https://kitabe.org/app): iOS and Android

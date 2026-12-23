@@ -463,3 +463,9 @@
 .app-banner-btn:active {
   opacity: 0.85;
 }
+
+/* İkon adı başlık metnine karışmasın diye metin yerine nitelikte durur.
+   /fonts/ altına taşımayın: orası tarayıcıda bir yıl önbellekte kalır. */
+.material-icons[data-icon]::before {
+  content: attr(data-icon);
+}

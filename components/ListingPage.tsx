@@ -150,22 +150,22 @@ export function AppPromoBanner({ locale }: { locale: Locale }) {
   const copy: Record<Locale, { title: string; body: string; cta: string }> = {
     tr: {
       title: 'Kitabe Mobil Uygulaması',
-      body: 'Haritada gez, hikâyeleri oku ve rotanı planla — Türkiye\'nin kültürel mirasını cebinde taşı.',
+      body: 'Yakınındaki yerleri haritada gör, hikâyelerini oku, rotanı oluştur. Ücretsiz.',
       cta: 'Uygulamayı İndir',
     },
     en: {
       title: 'Kitabe Mobile App',
-      body: 'Explore on the map, read stories and plan your route — Turkey\'s heritage in your pocket.',
+      body: 'See nearby places on the map, read their stories and plan your route. Free.',
       cta: 'Get the App',
     },
     ru: {
       title: 'Мобильное приложение Kitabe',
-      body: 'Исследуйте на карте, читайте истории и планируйте маршрут.',
+      body: 'Смотрите места рядом на карте, читайте истории и планируйте маршрут. Бесплатно.',
       cta: 'Скачать',
     },
     ar: {
       title: 'تطبيق Kitabe',
-      body: 'استكشف على الخريطة واقرأ القصص وخطط لمسارك.',
+      body: 'شاهد الأماكن القريبة على الخريطة واقرأ قصصها وخطط لمسارك. مجاناً.',
       cta: 'حمّل التطبيق',
     },
   };
@@ -174,7 +174,7 @@ export function AppPromoBanner({ locale }: { locale: Locale }) {
   return (
     <aside className="listing-app-banner">
       <div className="listing-app-banner-icon" aria-hidden>
-        <span className="material-icons">explore</span>
+        <span className="material-icons" data-icon="explore" aria-hidden />
       </div>
       <div>
         <h2>{t.title}</h2>

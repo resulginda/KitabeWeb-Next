@@ -44,6 +44,17 @@ function placeMetaSuffixes(locale: Locale, city: string, district: string): stri
   ];
 }
 
+/** Google uzun başlığı keser: önce ilçe, sonra marka, en son şehir düşer. */
+const MAX_TITLE = 60;
+function fitPlaceTitle(name: string, city: string, district: string): string {
+  const options = [
+    `${name} - ${city}${district ? `, ${district}` : ''} | Kitabe`,
+    `${name} - ${city} | Kitabe`,
+    `${name} - ${city}`,
+  ];
+  return options.find((o) => o.length <= MAX_TITLE) ?? name;
+}
+
 export function buildPlaceMetadata(place: SeoPlace, locale: Locale): Metadata {
   const name = pickText(place.name as never, locale);
   const city = pickText(place.city as never, locale);
@@ -53,7 +64,7 @@ export function buildPlaceMetadata(place: SeoPlace, locale: Locale): Metadata {
     pickText(place.description as never, locale);
   const title =
     pickText(place.metaTitle, locale) ||
-    `${name} - ${city}${district ? `, ${district}` : ''} | Kitabe`;
+    fitPlaceTitle(name, city, district);
 
   const story = pickText(place.story as never, locale).replace(/[#*_>]+/g, ' ');
   const metaDesc = fitMetaDescription(description, [story], placeMetaSuffixes(locale, city, district));
@@ -101,6 +112,31 @@ export function buildPlaceMetadata(place: SeoPlace, locale: Locale): Metadata {
 /** <script type="application/ld+json"> içeriği: API metnindeki "</script>" etiketi kıramasın. */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+export function buildHomeJsonLd(locale: Locale, description: string) {
+  const organization = `${SITE}/#organization`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': organization,
+        name: 'Kitabe',
+        url: SITE,
+        logo: `${SITE}/app-icon.png`,
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE}/#website`,
+        name: 'Kitabe',
+        url: SITE,
+        description,
+        inLanguage: locale,
+        publisher: { '@id': organization },
+      },
+    ],
+  };
 }
 
 export function buildPlaceJsonLd(

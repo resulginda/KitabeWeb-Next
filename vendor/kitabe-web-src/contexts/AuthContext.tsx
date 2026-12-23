@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, useCallback, type React
 import { API_BASE_URL } from '../config/api';
 import { getStoredToken, setStoredToken, clearStoredToken, clearPersonalData } from '../utils/authToken';
 import { syncWebGaOptOut } from '../utils/gaOptOut';
+import { trackEvent } from '@/lib/analytics';
 
 export type Kullanici = {
   id: string;
@@ -168,6 +169,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (apiJson.success) {
         setStoredToken(apiJson.token);
         setKullanici(toKullanici(apiJson.user, true));
+        trackEvent('login', { method: 'email' });
         return { success: true };
       }
 
@@ -193,6 +195,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (json?.success && json.token && json.user) {
         setStoredToken(json.token);
         setKullanici(toKullanici(json.user));
+        trackEvent('login', { method: 'google' });
         return { success: true };
       }
       return { success: false, msg: json?.message };
@@ -227,6 +230,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (!json.success) {
         return { success: false, msg: json.message ?? 'Kayıt olunamadı!' };
       }
+      trackEvent('sign_up', { method: 'email' });
       if (json.requiresEmailVerification) {
         return {
           success: true,

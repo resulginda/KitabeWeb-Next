@@ -21,10 +21,10 @@ export function PlaceDetailStatic({ place, locale }: { place: SeoPlace; locale: 
   const galleryPhotos = heroUrl ? photos.slice(1) : photos;
 
   const appCopy: Record<Locale, { title: string; subtitle: string; cta: string }> = {
-    tr: { title: 'Kitabe Mobil Uygulaması', subtitle: 'Haritada gez, hikâyeleri oku', cta: 'Uygulamayı İndir' },
-    en: { title: 'Kitabe Mobile App', subtitle: 'Explore on the map, read stories', cta: 'Get the App' },
-    ru: { title: 'Мобильное приложение Kitabe', subtitle: 'Карта и истории в кармане', cta: 'Скачать' },
-    ar: { title: 'تطبيق Kitabe', subtitle: 'استكشف على الخريطة', cta: 'حمّل التطبيق' },
+    tr: { title: 'Kitabe Mobil Uygulaması', subtitle: 'Yakınındaki yerleri haritada gör, rotanı oluştur. Ücretsiz.', cta: 'Uygulamayı İndir' },
+    en: { title: 'Kitabe Mobile App', subtitle: 'See nearby places on the map and plan your route. Free.', cta: 'Get the App' },
+    ru: { title: 'Мобильное приложение Kitabe', subtitle: 'Места рядом на карте и ваш маршрут. Бесплатно.', cta: 'Скачать' },
+    ar: { title: 'تطبيق Kitabe', subtitle: 'شاهد الأماكن القريبة على الخريطة وخطط مسارك. مجاناً.', cta: 'حمّل التطبيق' },
   };
   const app = appCopy[locale] || appCopy.en;
 
@@ -68,7 +68,7 @@ export function PlaceDetailStatic({ place, locale }: { place: SeoPlace; locale: 
           <a href="/app" className="kb-detail-app-promo">
             <div className="kb-detail-app-promo-head">
               <span className="kb-detail-app-promo-icon" aria-hidden>
-                <img src="/app-icon.png" alt="" width={40} height={40} decoding="async" />
+                <img src="/icon-180.png" alt="" width={40} height={40} decoding="async" />
               </span>
               <strong className="kb-detail-app-promo-title">{app.title}</strong>
             </div>
@@ -91,7 +91,7 @@ export function PlaceDetailStatic({ place, locale }: { place: SeoPlace; locale: 
           {description && (
             <div className="kb-detail-section">
               <h2>
-                <span className="material-icons">description</span>
+                <span className="material-icons" data-icon="description" aria-hidden />
                 {labels.description}
               </h2>
               <p>{description}</p>
@@ -101,7 +101,7 @@ export function PlaceDetailStatic({ place, locale }: { place: SeoPlace; locale: 
           {story && (
             <div className="kb-detail-section">
               <h2>
-                <span className="material-icons">auto_stories</span>
+                <span className="material-icons" data-icon="auto_stories" aria-hidden />
                 {labels.story}
               </h2>
               <p>{story}</p>
@@ -111,7 +111,7 @@ export function PlaceDetailStatic({ place, locale }: { place: SeoPlace; locale: 
           {visitTips.length > 0 && (
             <div className="kb-detail-section">
               <h2>
-                <span className="material-icons">tips_and_updates</span>
+                <span className="material-icons" data-icon="tips_and_updates" aria-hidden />
                 {labels.visitTips}
               </h2>
               <ul>
@@ -128,7 +128,7 @@ export function PlaceDetailStatic({ place, locale }: { place: SeoPlace; locale: 
         <aside className="kb-detail-gallery">
           <div className="kb-detail-section" style={{ padding: 'var(--gap-md)' }}>
             <h2 style={{ margin: '0 0 var(--gap-sm)', fontSize: '0.9375rem' }}>
-              <span className="material-icons">photo_library</span>
+              <span className="material-icons" data-icon="photo_library" aria-hidden />
               {labels.photos}
             </h2>
             <PhotoGalleryClient
