@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 import type { Place } from '../types/place';
+import { PERSONAL_DATA_CLEARED } from '../utils/authToken';
 
 interface RouteContextType {
   routePlaces: Place[];
@@ -22,6 +23,12 @@ export const RouteProvider = ({ children }: { children: ReactNode }) => {
     if (typeof window === 'undefined') return;
     localStorage.setItem('kitabe_route', JSON.stringify(routePlaces));
   }, [routePlaces]);
+
+  useEffect(() => {
+    const clear = () => setRoutePlaces([]);
+    window.addEventListener(PERSONAL_DATA_CLEARED, clear);
+    return () => window.removeEventListener(PERSONAL_DATA_CLEARED, clear);
+  }, []);
 
   const addToRoute = (place: Place) => {
     setRoutePlaces(prev => {

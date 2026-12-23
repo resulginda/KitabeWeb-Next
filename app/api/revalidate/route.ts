@@ -25,6 +25,27 @@ function pathVariants(path: string): string[] {
   return [...variants];
 }
 
+const MAX_BODY_BYTES = 1024 * 1024;
+
+/** Gizli anahtar gövdede geldiği için gövde, anahtar doğrulanmadan okunuyor: boyutu sınırlı */
+async function readBody(req: NextRequest): Promise<string | null> {
+  if (!req.body) return '';
+  const decoder = new TextDecoder();
+  let text = '';
+  let size = 0;
+  const reader = req.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 export async function POST(req: NextRequest) {
   const expected = process.env.REVALIDATE_SECRET;
   if (!expected) {
@@ -37,8 +58,10 @@ export async function POST(req: NextRequest) {
     tag?: unknown;
     purgeSitemap?: unknown;
   };
+  const raw = await readBody(req);
+  if (raw === null) return NextResponse.json({ message: 'Body too large' }, { status: 413 });
   try {
-    body = await req.json();
+    body = JSON.parse(raw) ?? {};
   } catch {
     return NextResponse.json({ message: 'Invalid body' }, { status: 400 });
   }

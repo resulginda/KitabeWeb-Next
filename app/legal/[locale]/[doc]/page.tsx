@@ -7,6 +7,7 @@ import { LOCALES, type Locale } from '@/lib/places';
 import { SITE_URL } from '@/lib/og';
 
 export const dynamic = 'force-static';
+export const dynamicParams = false;
 
 type Props = { params: Promise<{ locale: string; doc: string }> };
 

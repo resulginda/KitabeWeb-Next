@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 import { API_BASE_URL } from '../config/api';
-import { getStoredToken, setStoredToken, clearStoredToken } from '../utils/authToken';
+import { getStoredToken, setStoredToken, clearStoredToken, clearPersonalData } from '../utils/authToken';
 import { syncWebGaOptOut } from '../utils/gaOptOut';
 
 export type Kullanici = {
@@ -203,6 +203,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const cikisYap = () => {
     clearStoredToken();
+    clearPersonalData();
     setKullanici(null);
   };
 
@@ -419,6 +420,7 @@ if (json?.success) return { success: true, msg: json.message ?? 'Şifreniz günc
       }
       if (json?.success) {
         clearStoredToken();
+        clearPersonalData();
         setKullanici(null);
         return { success: true };
       }

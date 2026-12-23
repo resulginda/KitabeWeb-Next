@@ -227,6 +227,11 @@ export function middleware(request: NextRequest) {
     });
   }
 
+  // Bilinmeyen dil için her adres ayrı önbellek kaydı oluştururdu
+  if (first === 'api' && segments[1] === 'search-index' && !LOCALES.includes(segments[2] ?? '')) {
+    return new NextResponse(null, { status: 404 });
+  }
+
   // /legal tek başına [locale]=legal olurdu; yasal ana sayfaya al
   if (first === 'legal' && segments.length < 3) {
     const loc = LOCALES.includes(segments[1] ?? '') ? segments[1] : 'tr';

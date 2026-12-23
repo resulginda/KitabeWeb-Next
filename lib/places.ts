@@ -144,6 +144,9 @@ export const getPlaceBySlug = cache(async (
   const city = normalizeSlugSegment(citySlug);
   const slug = normalizeSlugSegment(placeSlug);
 
+  // ".." kodlanmaz; API'de başka adrese kayardı. Aşırı uzun adres de gerçek bir sayfa değildir.
+  if ([city, slug].some((s) => !s || s.length > 300 || /^\.+$/.test(s))) return null;
+
   const url = `${API}/api/places/by-slug/${locale}/${encodeURIComponent(city)}/${encodeURIComponent(slug)}`;
   const res = await fetchApi(url, { next: { revalidate: 86400 } }).catch((err) =>
     tolerateDuringBuild(err, null)
@@ -151,7 +154,7 @@ export const getPlaceBySlug = cache(async (
   if (!res || res.status === 404) return null;
   if (!res.ok) {
     console.warn(
-      `[places] by-slug HTTP ${res.status}: ${locale}/${city}/${slug} → ${url}`
+      `[places] by-slug HTTP ${res.status}: ${url}`
     );
     return null;
   }
@@ -160,6 +163,7 @@ export const getPlaceBySlug = cache(async (
 });
 
 export const getPlaceById = cache(async (id: string): Promise<SeoPlace | null> => {
+  if (!/^[\w-]{1,128}$/.test(id)) return null;
   const res = await fetchApi(`${API}/api/places/${id}`, {
     next: { revalidate: 86400 },
   }).catch((err) => tolerateDuringBuild(err, null));
@@ -184,6 +188,7 @@ export const resolvePlaceForDetail = cache(async (
   const city = normalizeSlugSegment(citySlug);
   const slug = normalizeSlugSegment(placeSlug);
   const targetPath = `${city}/${slug}`;
+  if (targetPath.length > 600) return null;
 
   const index = await getPlaceIndex();
   const pathVariants = new Set(

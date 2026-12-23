@@ -28,16 +28,17 @@ function legacyCitySlug(trName: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-const SLUG_TO_TR: Record<string, string> = {};
+// Object.create(null): "constructor" gibi bir şehir adı nesnenin kendi özelliğine denk gelmesin
+const SLUG_TO_TR: Record<string, string> = Object.create(null);
 for (const name of TURKIYE_ILLER) {
   SLUG_TO_TR[cityNameToSlug(name)] = name;
 }
-const LEGACY_SLUG_TO_TR: Record<string, string> = {};
+const LEGACY_SLUG_TO_TR: Record<string, string> = Object.create(null);
 for (const name of TURKIYE_ILLER) {
   LEGACY_SLUG_TO_TR[legacyCitySlug(name)] = name;
 }
 
-const SLUG_LOCALE_LABELS: Record<string, Partial<Record<Locale, string>>> = {};
+const SLUG_LOCALE_LABELS: Record<string, Partial<Record<Locale, string>>> = Object.create(null);
 for (const city of FEATURED_EXPLORE_CITIES) {
   SLUG_LOCALE_LABELS[city.slug] = city.names;
 }

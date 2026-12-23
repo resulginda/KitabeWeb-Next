@@ -13,6 +13,9 @@ export const TURKISH_LETTER_SLUG_REPAIRS: ReadonlyArray<readonly [string, string
   ['diyarbak-r', 'diyarbakir'],
 ];
 
+/** Çok sayıda çift içeren uydurma adres varyantları katlayarak çoğaltmasın */
+const MAX_VARIANTS = 32;
+
 /** Verilen path için kanonik ve eski ı→tire biçimleri. */
 export function slugPathLookupVariants(fullSlug: string): string[] {
   const raw = String(fullSlug || '').trim();
@@ -20,6 +23,7 @@ export function slugPathLookupVariants(fullSlug: string): string[] {
   const out = new Set<string>([raw]);
   let wave = [raw];
   for (const [from, to] of TURKISH_LETTER_SLUG_REPAIRS) {
+    if (wave.length >= MAX_VARIANTS) break;
     const next: string[] = [];
     for (const v of wave) {
       next.push(v);
