@@ -63,6 +63,8 @@ const SPA_FIRST = new Set([
   'admin-push',
   'admin-push-logs',
   'admin-facebook-share',
+  'admin-instagram-share',
+  'admin-youtube-share',
   'admin-contact-forms',
   'user-management',
   'account-settings',
