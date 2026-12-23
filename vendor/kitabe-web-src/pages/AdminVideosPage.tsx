@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { API_BASE_URL } from '../config/api';
 import { PageShell, PageEmpty } from '../components/PageShell';
 import { videoErrorText } from '../utils/videoErrorText';
+import { LongVideoPanel } from '../components/LongVideoPanel';
 
 type Platform = 'youtube' | 'instagram' | 'facebook';
 type RenderStatus = 'ready' | 'rendering' | 'waiting' | 'missing' | 'failed' | 'interrupted';
@@ -36,7 +37,7 @@ type CurrentRender = {
   placeId: string | null;
   placeName: string | null;
   lang: string;
-  platform: Platform;
+  platform: Platform | 'uzun';
   startedAt: string;
   percent: number;
   stage: string;
@@ -309,8 +310,7 @@ export default function AdminVideosPage() {
             <section className="kb-video-progress" aria-label="Şu an üretilen video">
               <div className="kb-video-progress-head">
                 <strong>
-                  Şu an üretiliyor: {current.placeName || 'Bilinmeyen yer'} · {PLATFORM_LABEL[current.platform] ?? current.platform}{' '}
-                  {current.lang.toUpperCase()}
+                  Şu an üretiliyor: {current.placeName || 'Bilinmeyen yer'} · {current.platform === 'uzun' ? 'haftalık video' : `${PLATFORM_LABEL[current.platform]} ${current.lang.toUpperCase()}`}
                 </strong>
                 <strong>%{current.percent}</strong>
               </div>
@@ -391,6 +391,8 @@ export default function AdminVideosPage() {
           })}
         </>
       ) : null}
+
+      <LongVideoPanel api={api} />
 
       {preview ? (
         <div role="dialog" aria-label="Video önizleme" className="kb-settings-modal-overlay" onClick={() => setPreview(null)}>

@@ -2299,3 +2299,39 @@
   border-radius: 12px;
   background: #000;
 }
+
+.kb-long-video {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.kb-long-video p,
+.kb-long-video ul {
+  margin: 0;
+}
+
+.kb-long-video summary {
+  cursor: pointer;
+}
+
+.kb-long-video textarea {
+  width: 100%;
+  font: inherit;
+  padding: 8px 10px;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+}
+
+.kb-long-video-player {
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #000;
+}
+
+.kb-long-video-text {
+  white-space: pre-line;
+}
