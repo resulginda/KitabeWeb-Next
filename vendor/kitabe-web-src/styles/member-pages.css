@@ -2201,6 +2201,33 @@
   color: #1d4ed8;
 }
 
+.kb-video-progress {
+  margin-bottom: var(--gap-md);
+  padding: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+}
+
+.kb-video-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kb-video-progress progress {
+  width: 100%;
+  height: 10px;
+  margin: 10px 0 6px;
+  accent-color: #1d4ed8;
+}
+
+.kb-video-progress p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
 .kb-video-slot {
   margin-bottom: 24px;
 }

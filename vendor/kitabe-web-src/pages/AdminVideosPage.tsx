@@ -30,10 +30,21 @@ type VideoItem = {
   canRepublish: boolean;
 };
 
+/** Render servisinin o an ürettiği video */
+type CurrentRender = {
+  placeId: string | null;
+  placeName: string | null;
+  lang: string;
+  platform: Platform;
+  startedAt: string;
+  percent: number;
+  stage: string;
+};
+
 type Board = {
   date: string;
   hasPicks: boolean;
-  render: { reachable: boolean; busy?: boolean; queueLength?: number };
+  render: { reachable: boolean; busy?: boolean; queueLength?: number; current?: CurrentRender | null };
   summary: {
     videos: number;
     shares: number;
@@ -74,7 +85,7 @@ const PLATFORM_LABEL: Record<Platform, string> = {
   facebook: 'Facebook',
 };
 const NEEDS_RENDER: RenderStatus[] = ['missing', 'failed', 'interrupted'];
-const POLL_MS = 15000;
+const POLL_MS = 10000;
 
 function istanbulToday() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
@@ -88,6 +99,10 @@ function shiftDate(date: string, days: number) {
 
 function Badge({ label, tone }: { label: string; tone: Tone }) {
   return <span className={`kb-video-badge is-${tone}`}>{label}</span>;
+}
+
+function minutesSince(iso: string) {
+  return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
 }
 
 export default function AdminVideosPage() {
@@ -138,7 +153,9 @@ export default function AdminVideosPage() {
     void load();
   }, [isAdmin, load]);
 
-  const inProgress = (board?.summary.rendering ?? 0) + (board?.summary.sharing ?? 0) > 0;
+  const current = board?.render.current ?? null;
+  const inProgress =
+    board?.render.busy === true || (board?.summary.rendering ?? 0) + (board?.summary.sharing ?? 0) > 0;
   useEffect(() => {
     if (!inProgress) return;
     const timer = window.setInterval(() => void load(), POLL_MS);
@@ -195,6 +212,20 @@ export default function AdminVideosPage() {
 
   const visible = (board?.items ?? []).filter((i) => i.platform === platform);
   const slots = [...new Set(visible.map((i) => i.slotHour))];
+  const isCurrent = (i: VideoItem) =>
+    current !== null &&
+    i.render !== 'ready' &&
+    i.placeId === current.placeId &&
+    i.lang === current.lang &&
+    i.platform === current.platform;
+  const renderBadge = (i: VideoItem): [string, Tone] => {
+    if (isCurrent(i)) return [`Üretiliyor %${current?.percent}`, 'busy'];
+    if (current && i.render === 'rendering') return ['Üretim sırada', 'busy'];
+    return RENDER_LABEL[i.render];
+  };
+  const waiting = (board?.items ?? []).filter(
+    (i) => i.platform !== 'facebook' && ['waiting', 'rendering'].includes(i.render) && !isCurrent(i)
+  ).length;
   const missing = (board?.items ?? []).filter((i) => i.canRegenerate && NEEDS_RENDER.includes(i.render));
   // Sonucu belirsiz olanlar tek tek, kontrol edilerek paylaşılmalı
   const unshared = visible.filter((i) => i.canRepublish && !i.publishUncertain);
@@ -273,6 +304,23 @@ export default function AdminVideosPage() {
             />
           </div>
 
+          {current ? (
+            <section className="kb-video-progress" aria-label="Şu an üretilen video">
+              <div className="kb-video-progress-head">
+                <strong>
+                  Şu an üretiliyor: {current.placeName || 'Bilinmeyen yer'} · {PLATFORM_LABEL[current.platform] ?? current.platform}{' '}
+                  {current.lang.toUpperCase()}
+                </strong>
+                <strong>%{current.percent}</strong>
+              </div>
+              <progress max={100} value={current.percent} aria-label="Üretim ilerlemesi" />
+              <p>
+                {current.stage} · {minutesSince(current.startedAt)} dk'dır sürüyor · Bu gün için {board.summary.ready} video hazır,{' '}
+                {waiting} video sırada
+              </p>
+            </section>
+          ) : null}
+
           {!board.hasPicks ? (
             <PageEmpty
               icon="event_busy"
@@ -294,7 +342,7 @@ export default function AdminVideosPage() {
                     <article key={item.key} className="kb-video-card">
                       <strong>{item.lang.toUpperCase()}</strong>
                       <div className="kb-video-badges">
-                        <Badge label={RENDER_LABEL[item.render][0]} tone={RENDER_LABEL[item.render][1]} />
+                        <Badge label={renderBadge(item)[0]} tone={renderBadge(item)[1]} />
                         <Badge label={PUBLISH_LABEL[item.publish][0]} tone={PUBLISH_LABEL[item.publish][1]} />
                       </div>
                       {item.renderError || item.publishError ? (
