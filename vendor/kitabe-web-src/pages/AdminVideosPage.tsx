@@ -29,6 +29,8 @@ type VideoItem = {
   videoUrl: string | null;
   watchUrl: string | null;
   canRegenerate: boolean;
+  /** Sırada bekleyen yeniden üretimin numarası; yoksa iptal edilemez */
+  cancelRunId?: string | null;
   canRepublish: boolean;
 };
 
@@ -46,6 +48,8 @@ type CurrentRender = {
 type Board = {
   date: string;
   hasPicks: boolean;
+  /** Bütün günlerde sırada bekleyen yeniden üretimler */
+  waitingRenders?: number;
   render: { reachable: boolean; busy?: boolean; queueLength?: number; current?: CurrentRender | null };
   summary: {
     videos: number;
@@ -208,6 +212,32 @@ export default function AdminVideosPage() {
     }
   };
 
+  const cancel = async (runId: string | null) => {
+    const text = runId
+      ? 'Sıradaki bu videonun yeniden üretimi iptal edilsin mi?'
+      : `Bütün günlerde sırada bekleyen ${board?.waitingRenders} yeniden üretim iptal edilsin mi? Gece üretimi etkilenmez.`;
+    if (!window.confirm(text)) return;
+    setSending(true);
+    setNotice(null);
+    setError(null);
+    try {
+      const body = await api('/cancel', {
+        method: 'POST',
+        body: JSON.stringify(runId ? { runIds: [runId] } : { all: true }),
+      });
+      setNotice(
+        body.cancelled > 0
+          ? `${body.cancelled} yeniden üretim iptal edildi.`
+          : 'İptal edilemedi: üretim başlamış veya bitmiş.'
+      );
+      await load();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Üretim iptal edilemedi.');
+    } finally {
+      setSending(false);
+    }
+  };
+
   // Sayfa yenilenince oturum yüklenmeden /account'a atma
   if (yukleniyor) return null;
   if (!isAdmin) return <Navigate to="/account" replace />;
@@ -272,6 +302,12 @@ export default function AdminVideosPage() {
             <button type="button" disabled={sending} onClick={() => void run('regenerate', missing)}>
               <span className="material-icons" style={{ fontSize: 18 }}>movie</span>
               Eksikleri üret ({missing.length})
+            </button>
+          ) : null}
+          {(board?.waitingRenders ?? 0) > 0 ? (
+            <button type="button" disabled={sending} onClick={() => void cancel(null)}>
+              <span className="material-icons" style={{ fontSize: 18 }}>close</span>
+              Sıradakileri iptal et ({board?.waitingRenders})
             </button>
           ) : null}
           {unshared.length > 0 ? (
@@ -375,6 +411,11 @@ export default function AdminVideosPage() {
                         {item.canRegenerate && item.render !== 'waiting' ? (
                           <button type="button" disabled={sending} onClick={() => void run('regenerate', [item])}>
                             Yeniden üret
+                          </button>
+                        ) : null}
+                        {item.cancelRunId ? (
+                          <button type="button" disabled={sending} onClick={() => void cancel(item.cancelRunId ?? null)}>
+                            İptal et
                           </button>
                         ) : null}
                         {item.canRepublish ? (

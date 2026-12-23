@@ -5,6 +5,7 @@
 const META_CODE = (codes: string) => new RegExp(`"code":\\s*(?:${codes})\\b`);
 
 const RULES: [RegExp, string][] = [
+  [/iptal edildi/i, 'Üretimi siz iptal ettiniz. İsterseniz yeniden üretebilirsiniz.'],
   [
     /uploadLimitExceeded/i,
     'Bu YouTube kanalı günlük video yükleme sınırını doldurmuş. Yaklaşık 24 saat sonra "Yeniden paylaş"a basın.',
