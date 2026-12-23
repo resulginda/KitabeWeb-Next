@@ -5,9 +5,10 @@ import { useAuth } from '../contexts/AuthContext';
 import { API_BASE_URL } from '../config/api';
 import { PageShell, PageEmpty } from '../components/PageShell';
 
-type Platform = 'youtube' | 'instagram';
+type Platform = 'youtube' | 'instagram' | 'facebook';
 type RenderStatus = 'ready' | 'rendering' | 'waiting' | 'missing' | 'failed' | 'interrupted';
-type PublishStatus = 'success' | 'dry_run' | 'waiting' | 'missed' | 'failed';
+type PublishStatus = 'success' | 'dry_run' | 'waiting' | 'queued' | 'publishing' | 'missed' | 'failed';
+type Action = 'regenerate' | 'republish';
 
 type VideoItem = {
   key: string;
@@ -21,10 +22,12 @@ type VideoItem = {
   renderError: string | null;
   publish: PublishStatus;
   publishError: string | null;
+  publishUncertain: boolean;
   postedAt: string | null;
   videoUrl: string | null;
   watchUrl: string | null;
   canRegenerate: boolean;
+  canRepublish: boolean;
 };
 
 type Board = {
@@ -32,9 +35,11 @@ type Board = {
   hasPicks: boolean;
   render: { reachable: boolean; busy?: boolean; queueLength?: number };
   summary: {
-    total: number;
+    videos: number;
+    shares: number;
     ready: number;
     rendering: number;
+    sharing: number;
     renderProblems: number;
     published: number;
     publishProblems: number;
@@ -57,11 +62,17 @@ const PUBLISH_LABEL: Record<PublishStatus, [string, Tone]> = {
   success: ['Paylaşıldı', 'ok'],
   dry_run: ['Deneme (dry-run)', 'idle'],
   waiting: ['Paylaşım bekliyor', 'idle'],
+  queued: ['Paylaşım sırada', 'busy'],
+  publishing: ['Paylaşılıyor…', 'busy'],
   missed: ['Paylaşılmadı', 'bad'],
   failed: ['Paylaşım hatası', 'bad'],
 };
 
-const PLATFORM_LABEL: Record<Platform, string> = { youtube: 'YouTube', instagram: 'Instagram' };
+const PLATFORM_LABEL: Record<Platform, string> = {
+  youtube: 'YouTube',
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+};
 const NEEDS_RENDER: RenderStatus[] = ['missing', 'failed', 'interrupted'];
 const POLL_MS = 15000;
 
@@ -127,12 +138,12 @@ export default function AdminVideosPage() {
     void load();
   }, [isAdmin, load]);
 
-  const rendering = (board?.summary.rendering ?? 0) > 0;
+  const inProgress = (board?.summary.rendering ?? 0) + (board?.summary.sharing ?? 0) > 0;
   useEffect(() => {
-    if (!rendering) return;
+    if (!inProgress) return;
     const timer = window.setInterval(() => void load(), POLL_MS);
     return () => window.clearInterval(timer);
-  }, [rendering, load]);
+  }, [inProgress, load]);
 
   const changeDate = (next: string) => {
     if (!next) return;
@@ -140,17 +151,24 @@ export default function AdminVideosPage() {
     setDate(next);
   };
 
-  const regenerate = async (items: VideoItem[]) => {
-    const text =
+  const run = async (action: Action, items: VideoItem[]) => {
+    const what =
       items.length === 1
-        ? `${PLATFORM_LABEL[items[0].platform]} ${items[0].lang.toUpperCase()} ${items[0].slotHour}:00 videosu yeniden üretilsin mi?`
-        : `${items.length} video yeniden üretilsin mi? Videolar sırayla üretilir, uzun sürebilir.`;
+        ? `${PLATFORM_LABEL[items[0].platform]} ${items[0].lang.toUpperCase()} ${items[0].slotHour}:00 videosu`
+        : `${items.length} video`;
+    const warning = items.some((i) => i.publishUncertain)
+      ? '\n\nDİKKAT: Önceki denemenin sonucu belirsiz, video yayınlanmış olabilir. İki kez paylaşmamak için önce kanalı/hesabı kontrol edin.'
+      : '';
+    const text =
+      action === 'regenerate'
+        ? `${what} yeniden üretilsin mi?${items.length > 1 ? ' Videolar sırayla üretilir, uzun sürebilir.' : ''}`
+        : `${what} herkese açık olarak paylaşılsın mı?${warning}`;
     if (!window.confirm(text)) return;
     setSending(true);
     setNotice(null);
     setError(null);
     try {
-      const body = await api('/regenerate', {
+      const body = await api(`/${action}`, {
         method: 'POST',
         body: JSON.stringify({
           date,
@@ -158,12 +176,14 @@ export default function AdminVideosPage() {
         }),
       });
       setNotice(
-        `${body.queued} video sıraya alındı.` +
-          (body.skipped ? ` ${body.skipped} video zaten üretiliyor veya paylaşılmış.` : '')
+        (action === 'regenerate'
+          ? `${body.queued} video üretim sırasına alındı.`
+          : `${body.queued} video paylaşım sırasına alındı. n8n en geç 15 dakika içinde paylaşır.`) +
+          (body.skipped ? ` ${body.skipped} video atlandı (durumu değişmiş).` : '')
       );
       await load();
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Yeniden üretim başlatılamadı.');
+      setError(e instanceof Error ? e.message : 'İşlem başlatılamadı.');
     } finally {
       setSending(false);
     }
@@ -176,6 +196,8 @@ export default function AdminVideosPage() {
   const visible = (board?.items ?? []).filter((i) => i.platform === platform);
   const slots = [...new Set(visible.map((i) => i.slotHour))];
   const missing = (board?.items ?? []).filter((i) => i.canRegenerate && NEEDS_RENDER.includes(i.render));
+  // Sonucu belirsiz olanlar tek tek, kontrol edilerek paylaşılmalı
+  const unshared = visible.filter((i) => i.canRepublish && !i.publishUncertain);
 
   return (
     <PageShell title={t('account.videoManagement', 'Video Yönetimi')} backTo="/admin-hub" className="kb-page-wide">
@@ -214,9 +236,15 @@ export default function AdminVideosPage() {
             Yenile
           </button>
           {missing.length > 0 ? (
-            <button type="button" disabled={sending} onClick={() => void regenerate(missing)}>
+            <button type="button" disabled={sending} onClick={() => void run('regenerate', missing)}>
               <span className="material-icons" style={{ fontSize: 18 }}>movie</span>
               Eksikleri üret ({missing.length})
+            </button>
+          ) : null}
+          {unshared.length > 0 ? (
+            <button type="button" disabled={sending} onClick={() => void run('republish', unshared)}>
+              <span className="material-icons" style={{ fontSize: 18 }}>send</span>
+              {PLATFORM_LABEL[platform]}: eksikleri paylaş ({unshared.length})
             </button>
           ) : null}
         </div>
@@ -233,9 +261,10 @@ export default function AdminVideosPage() {
       {board ? (
         <>
           <div className="kb-video-summary">
-            <Badge label={`Hazır ${board.summary.ready}/${board.summary.total}`} tone="ok" />
-            <Badge label={`Paylaşılan ${board.summary.published}/${board.summary.total}`} tone="ok" />
+            <Badge label={`Hazır ${board.summary.ready}/${board.summary.videos}`} tone="ok" />
+            <Badge label={`Paylaşılan ${board.summary.published}/${board.summary.shares}`} tone="ok" />
             {board.summary.rendering > 0 ? <Badge label={`Üretilen ${board.summary.rendering}`} tone="busy" /> : null}
+            {board.summary.sharing > 0 ? <Badge label={`Paylaşım sırasında ${board.summary.sharing}`} tone="busy" /> : null}
             {board.summary.renderProblems > 0 ? <Badge label={`Üretim sorunu ${board.summary.renderProblems}`} tone="bad" /> : null}
             {board.summary.publishProblems > 0 ? <Badge label={`Paylaşım sorunu ${board.summary.publishProblems}`} tone="bad" /> : null}
             <Badge
@@ -276,7 +305,7 @@ export default function AdminVideosPage() {
                       ) : null}
                       <div className="kb-video-actions">
                         {item.watchUrl ? (
-                          <a href={item.watchUrl} target="_blank" rel="noreferrer">YouTube’da aç</a>
+                          <a href={item.watchUrl} target="_blank" rel="noreferrer">Gönderiyi aç</a>
                         ) : null}
                         {item.videoUrl ? (
                           <button
@@ -290,8 +319,13 @@ export default function AdminVideosPage() {
                           </button>
                         ) : null}
                         {item.canRegenerate && item.render !== 'waiting' ? (
-                          <button type="button" disabled={sending} onClick={() => void regenerate([item])}>
+                          <button type="button" disabled={sending} onClick={() => void run('regenerate', [item])}>
                             Yeniden üret
+                          </button>
+                        ) : null}
+                        {item.canRepublish ? (
+                          <button type="button" disabled={sending} onClick={() => void run('republish', [item])}>
+                            Yeniden paylaş
                           </button>
                         ) : null}
                       </div>
