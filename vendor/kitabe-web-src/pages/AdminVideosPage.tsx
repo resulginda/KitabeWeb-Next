@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../contexts/AuthContext';
 import { API_BASE_URL } from '../config/api';
 import { PageShell, PageEmpty } from '../components/PageShell';
+import { videoErrorText } from '../utils/videoErrorText';
 
 type Platform = 'youtube' | 'instagram' | 'facebook';
 type RenderStatus = 'ready' | 'rendering' | 'waiting' | 'missing' | 'failed' | 'interrupted';
@@ -345,12 +346,17 @@ export default function AdminVideosPage() {
                         <Badge label={renderBadge(item)[0]} tone={renderBadge(item)[1]} />
                         <Badge label={PUBLISH_LABEL[item.publish][0]} tone={PUBLISH_LABEL[item.publish][1]} />
                       </div>
-                      {item.renderError || item.publishError ? (
-                        <details className="kb-video-error">
-                          <summary>Hata nedeni</summary>
-                          {[item.renderError, item.publishError].filter(Boolean).join('\n')}
-                        </details>
-                      ) : null}
+                      {[item.renderError, item.publishError].map((raw, i) =>
+                        raw ? (
+                          <div key={i} className="kb-video-error">
+                            {videoErrorText(raw)}
+                            <details>
+                              <summary>Teknik ayrıntı</summary>
+                              {raw}
+                            </details>
+                          </div>
+                        ) : null
+                      )}
                       <div className="kb-video-actions">
                         {item.watchUrl ? (
                           <a href={item.watchUrl} target="_blank" rel="noreferrer">Gönderiyi aç</a>
