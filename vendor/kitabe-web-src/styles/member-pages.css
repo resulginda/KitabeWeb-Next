@@ -2143,3 +2143,132 @@
     flex-direction: column;
   }
 }
+
+/* Admin: video yönetimi */
+.kb-video-toolbar {
+  margin: 0 0 0 auto;
+}
+
+.kb-video-date {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+}
+
+.kb-video-notice {
+  margin: 0 0 var(--gap-md);
+  color: #166534;
+  font-size: 0.9375rem;
+}
+
+.kb-video-summary,
+.kb-video-badges,
+.kb-video-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kb-video-summary {
+  margin-bottom: var(--gap-md);
+}
+
+.kb-video-badge {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text-secondary);
+}
+
+.kb-video-badge.is-ok {
+  background: rgba(22, 101, 52, 0.1);
+  color: #166534;
+}
+
+.kb-video-badge.is-bad {
+  background: rgba(153, 27, 27, 0.1);
+  color: #991b1b;
+}
+
+.kb-video-badge.is-busy {
+  background: rgba(29, 78, 216, 0.1);
+  color: #1d4ed8;
+}
+
+.kb-video-slot {
+  margin-bottom: 24px;
+}
+
+.kb-video-slot h2 {
+  margin: 0 0 10px;
+  font-size: 1.0625rem;
+}
+
+.kb-video-slot h2 small {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.kb-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.kb-video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+}
+
+.kb-video-error {
+  font-size: 0.8125rem;
+  color: #991b1b;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.kb-video-error summary {
+  cursor: pointer;
+}
+
+.kb-video-actions {
+  margin-top: auto;
+}
+
+.kb-video-actions a,
+.kb-video-actions button {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: none;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 6px 10px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.kb-video-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.kb-video-player {
+  width: 100%;
+  max-height: 60vh;
+  border-radius: 12px;
+  background: #000;
+}

@@ -9,7 +9,7 @@ import { apiFetch } from '../utils/apiClient';
 
 export default function AdminHubPage() {
   const { t } = useTranslation();
-  const { kullanici } = useAuth();
+  const { kullanici, yukleniyor } = useAuth();
   const { pendingRatings } = useRatings();
   const { pendingSubmissions } = usePhotoSubmissions();
   const [contactFormsCount, setContactFormsCount] = useState(0);
@@ -60,6 +60,11 @@ export default function AdminHubPage() {
       { to: '/admin-push', icon: 'campaign', label: t('account.sendBroadcast') },
       { to: '/admin-push-logs', icon: 'history', label: t('account.pushLogs') },
       {
+        to: '/admin-videos',
+        icon: 'video_library',
+        label: t('account.videoManagement', 'Video Yönetimi'),
+      },
+      {
         to: '/admin-facebook-share',
         icon: 'share',
         label: t('account.facebookShareLogs', 'Facebook Paylaşımları'),
@@ -78,6 +83,7 @@ export default function AdminHubPage() {
     [t, contactFormsCount, pendingRatings.length, pendingSubmissions.length]
   );
 
+  if (yukleniyor) return null;
   if (!kullanici || kullanici.rol !== 'admin') return <Navigate to="/account" replace />;
 
   return (

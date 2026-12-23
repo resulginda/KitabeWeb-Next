@@ -42,6 +42,7 @@ import AdminPushBroadcastPage from './pages/AdminPushBroadcastPage';
 import AdminPushLogsPage from './pages/AdminPushLogsPage';
 import AdminFacebookSharePage from './pages/AdminFacebookSharePage';
 import AdminSocialVideoSharePage from './pages/AdminSocialVideoSharePage';
+import AdminVideosPage from './pages/AdminVideosPage';
 import AdminContactFormsPage from './pages/AdminContactFormsPage';
 import AdminHubPage from './pages/AdminHubPage';
 import UserManagementPage from './pages/UserManagementPage';
@@ -105,6 +106,7 @@ function AppContent() {
             path="/admin-youtube-share"
             element={<AdminSocialVideoSharePage platform="youtube" />}
           />
+          <Route path="/admin-videos" element={<AdminVideosPage />} />
           <Route path="/admin-contact-forms" element={<AdminContactFormsPage />} />
           <Route path="/user-management" element={<UserManagementPage />} />
           <Route path="/account-settings" element={<AccountSettingsPage />} />
