@@ -3,8 +3,10 @@ import './globals.css';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import { MetaPixel } from '@/components/MetaPixel';
 import AppBanner from '@/components/AppBanner';
+import { CookieConsent } from '@/components/CookieConsent';
 import { AppLinkHandler } from '@/components/AppLinkHandler';
 import { DEFAULT_OG, SITE_URL } from '@/lib/og';
+import { COOKIE_CONSENT_SCRIPT } from '@/lib/cookieConsent';
 import { siteFontClassName } from '@/lib/siteFonts';
 import { HUB_CRITICAL_CSS } from '@/lib/hubCriticalCss';
 
@@ -62,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <script dangerouslySetInnerHTML={{ __html: LANG_DIR_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: SW_KILL_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: COOKIE_CONSENT_SCRIPT }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.png" type="image/png" sizes="32x32" />
         <link rel="apple-touch-icon" href="/icon-180.png" />
@@ -72,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MetaPixel />
         {children}
         <AppBanner />
+        <CookieConsent />
         <AppLinkHandler />
       </body>
     </html>

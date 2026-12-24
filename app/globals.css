@@ -469,3 +469,103 @@
 .material-icons[data-icon]::before {
   content: attr(data-icon);
 }
+
+/* ── Çerez tercihi ── */
+html:not(.reklam-izni) .ad-slot,
+html.cerez-acik .app-banner {
+  display: none;
+}
+
+.cookie-consent {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 10000;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #fff;
+  color: #2b2320;
+  border-top: 1px solid #d9ccbf;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.14);
+}
+
+.cookie-consent-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cookie-consent-text p {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.cookie-consent-text a {
+  color: #6d4c41;
+  text-decoration: underline;
+}
+
+.cookie-consent-options {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.cookie-consent-options label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.35rem 0;
+}
+
+.cookie-consent-options input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: #6d4c41;
+}
+
+.cookie-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cookie-consent-actions button {
+  flex: 1 1 130px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid #6d4c41;
+  border-radius: 10px;
+  background: #6d4c41;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cookie-consent-actions button.is-quiet {
+  background: #fff;
+  color: #6d4c41;
+}
+
+.cookie-consent button:focus-visible,
+.cookie-consent input:focus-visible {
+  outline: 3px solid #c08a5b;
+  outline-offset: 2px;
+}
+
+.site-footer-nav button[data-cerez-ayar] {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #5a7a5e;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}

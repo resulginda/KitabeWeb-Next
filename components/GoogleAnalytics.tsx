@@ -4,6 +4,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? 'G-N89V8B16M4';
 
 /**
  * Google Analytics 4.
+ * Yalnızca ölçüm çerezine izin verilince çalışır (lib/cookieConsent.ts).
  * Bot / headless / webdriver'da gtag hiç yüklenmez — GA4 benzersiz kullanıcı şişmesin.
  */
 export function GoogleAnalytics() {
@@ -12,7 +13,7 @@ export function GoogleAnalytics() {
   return (
     <Script id="google-analytics" strategy="lazyOnload">
       {`
-        (function () {
+        window.kitabeCerez && window.kitabeCerez('olcum', function () {
           try {
             if (/^\\/(reset-password|verify-email)/.test(location.pathname)) return;
             try {
@@ -41,7 +42,7 @@ export function GoogleAnalytics() {
             s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
             document.head.appendChild(s);
           } catch (e) {}
-        })();
+        });
       `}
     </Script>
   );

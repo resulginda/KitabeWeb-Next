@@ -5,13 +5,14 @@ import { ContactEmail } from '@/components/ContactEmail';
 
 const COPY: Record<
   Locale,
-  { about: string; privacy: string; terms: string; contact: string; tagline: string }
+  { about: string; privacy: string; terms: string; contact: string; cookies: string; tagline: string }
 > = {
   tr: {
     about: 'Hakkımızda',
     privacy: 'Gizlilik',
     terms: 'Kullanım Koşulları',
     contact: 'İletişim',
+    cookies: 'Çerez ayarları',
     tagline: 'Türkiye kültür mirası rehberi',
   },
   en: {
@@ -19,6 +20,7 @@ const COPY: Record<
     privacy: 'Privacy',
     terms: 'Terms',
     contact: 'Contact',
+    cookies: 'Cookie settings',
     tagline: 'Turkey cultural heritage guide',
   },
   ru: {
@@ -26,6 +28,7 @@ const COPY: Record<
     privacy: 'Конфиденциальность',
     terms: 'Условия',
     contact: 'Контакты',
+    cookies: 'Настройки cookie',
     tagline: 'Путеводитель по культурному наследию Турции',
   },
   ar: {
@@ -33,6 +36,7 @@ const COPY: Record<
     privacy: 'الخصوصية',
     terms: 'الشروط',
     contact: 'اتصل بنا',
+    cookies: 'إعدادات ملفات الارتباط',
     tagline: 'دليل التراث الثقافي التركي',
   },
 };
@@ -53,6 +57,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           <Link href={legalPath(locale, 'privacy')}>{t.privacy}</Link>
           <Link href={legalPath(locale, 'terms')}>{t.terms}</Link>
           <Link href={legalPath(locale, 'contact')}>{t.contact}</Link>
+          <button type="button" data-cerez-ayar>{t.cookies}</button>
         </nav>
         <p className="site-footer-copy">© {year} Kitabe · <ContactEmail /></p>
       </div>
