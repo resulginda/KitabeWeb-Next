@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import { MetaPixel } from '@/components/MetaPixel';
+import { UmamiAnalytics } from '@/components/UmamiAnalytics';
 import AppBanner from '@/components/AppBanner';
 import { CookieConsent } from '@/components/CookieConsent';
 import { AppLinkHandler } from '@/components/AppLinkHandler';
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <GoogleAnalytics />
         <MetaPixel />
+        <UmamiAnalytics />
         {children}
         <AppBanner />
         <CookieConsent />

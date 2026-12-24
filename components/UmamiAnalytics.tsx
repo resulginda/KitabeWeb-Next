@@ -1,0 +1,47 @@
+import Script from 'next/script';
+
+const WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? '10c69709-aea4-4ffb-b7be-e61ff127a081';
+
+/**
+ * Kendi sunucumuzdaki ziyaretçi paneli: istatistik.kitabe.org (Umami).
+ * Çerez kullanmaz ve IP saklamaz; bu yüzden çerez iznini beklemez.
+ * Adresteki token vb. gitmesin diye yalnızca kampanya etiketleri gönderilir.
+ */
+export function UmamiAnalytics() {
+  return (
+    <Script id="umami" strategy="lazyOnload">
+      {`
+        (function () {
+          try {
+            try { if (localStorage.getItem('kitabe_ga_optout') === '1') return; } catch (e) {}
+            if (navigator.webdriver || !/(^|\\.)kitabe\\.org$/.test(location.hostname)) return;
+            var temiz = function (adres) {
+              if (!adres) return adres;
+              var u = new URL(adres, location.origin);
+              if (u.hostname !== location.hostname) return u.origin + u.pathname;
+              var kalan = new URLSearchParams();
+              u.searchParams.forEach(function (v, k) {
+                if (/^(utm_[a-z_]+|gclid|gbraid|wbraid|fbclid)$/.test(k)) kalan.append(k, v);
+              });
+              var qs = kalan.toString();
+              return u.pathname + (qs ? '?' + qs : '');
+            };
+            window.kitabeUmami = function (tur, veri) {
+              if (/^\\/(reset-password|verify-email)/.test(location.pathname)) return false;
+              try { if (localStorage.getItem('kitabe_ga_optout') === '1') return false; } catch (e) {}
+              veri.url = temiz(veri.url);
+              veri.referrer = temiz(veri.referrer);
+              return veri;
+            };
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://istatistik.kitabe.org/script.js';
+            s.setAttribute('data-website-id', '${WEBSITE_ID}');
+            s.setAttribute('data-before-send', 'kitabeUmami');
+            document.head.appendChild(s);
+          } catch (e) {}
+        })();
+      `}
+    </Script>
+  );
+}
