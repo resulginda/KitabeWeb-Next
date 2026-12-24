@@ -109,6 +109,7 @@ export async function LocaleHubPage({ locale }: { locale: Locale }) {
             {routes.length > 0 ? <a href="#routes">{t.linkRoutes}</a> : null}
             {unesco.length > 0 ? <a href="#unesco">{t.linkUnesco}</a> : null}
             <a href={`${SPA_BASE}/home`}>{t.linkMap} →</a>
+            <a href="/app" className="hub-hero-app">{t.linkApp}</a>
           </nav>
         </div>
       </section>

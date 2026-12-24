@@ -397,7 +397,7 @@
 /* ── Mobil Uygulama Banner'ı ── */
 .app-banner {
   position: fixed;
-  bottom: 0;
+  bottom: var(--cerez-yukseklik, 0px); /* çerez penceresi açıksa onun üstünde durur */
   left: 0;
   right: 0;
   z-index: 9999;
@@ -471,8 +471,7 @@
 }
 
 /* ── Çerez tercihi ── */
-html:not(.reklam-izni) .ad-slot,
-html.cerez-acik .app-banner {
+html:not(.reklam-izni) .ad-slot {
   display: none;
 }
 

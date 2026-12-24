@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { clearTrackingCookies, type CookieChoice } from '@/lib/cookieConsent';
 
 const COPY = {
@@ -70,8 +70,18 @@ export function CookieConsent() {
     return () => document.removeEventListener('click', onClick);
   }, []);
 
+  // Uygulama bandı pencerenin altında kalmasın diye yüksekliği CSS'e bildirilir
+  const box = useRef<HTMLElement>(null);
   useEffect(() => {
-    document.documentElement.classList.toggle('cerez-acik', !!locale);
+    const el = box.current;
+    if (!el) return;
+    const root = document.documentElement.style;
+    const observer = new ResizeObserver(() => root.setProperty('--cerez-yukseklik', `${el.offsetHeight}px`));
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      root.removeProperty('--cerez-yukseklik');
+    };
   }, [locale]);
 
   if (!locale) return null;
@@ -90,7 +100,7 @@ export function CookieConsent() {
   };
 
   return (
-    <section className="cookie-consent" role="dialog" aria-label={t.title} lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    <section ref={box} className="cookie-consent" role="dialog" aria-label={t.title} lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <div className="cookie-consent-inner">
         <div className="cookie-consent-text">
           <strong>{t.title}</strong>

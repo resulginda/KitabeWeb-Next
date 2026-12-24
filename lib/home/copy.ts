@@ -13,6 +13,7 @@ type HomeCopy = {
   linkRoutes: string;
   linkUnesco: string;
   linkMap: string;
+  linkApp: string;
   featuredTitle: string;
   explore: string;
   routesTitle: string;
@@ -47,6 +48,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     linkRoutes: 'Hazır rotalar',
     linkUnesco: 'UNESCO alanları',
     linkMap: 'Haritada gez',
+    linkApp: 'Uygulamayı indir',
     featuredTitle: 'Gezmeye buradan başlayın',
     explore: 'Keşfet',
     routesTitle: 'Hazır gezi rotaları',
@@ -79,6 +81,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     linkRoutes: 'Ready-made routes',
     linkUnesco: 'UNESCO sites',
     linkMap: 'Browse the map',
+    linkApp: 'Get the app',
     featuredTitle: 'Start with these cities',
     explore: 'Explore',
     routesTitle: 'Ready-made itineraries',
@@ -111,6 +114,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     linkRoutes: 'Готовые маршруты',
     linkUnesco: 'Объекты ЮНЕСКО',
     linkMap: 'Открыть карту',
+    linkApp: 'Скачать приложение',
     featuredTitle: 'Начните с этих городов',
     explore: 'Смотреть',
     routesTitle: 'Готовые маршруты',
@@ -143,6 +147,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     linkRoutes: 'مسارات جاهزة',
     linkUnesco: 'مواقع اليونسكو',
     linkMap: 'تصفح الخريطة',
+    linkApp: 'حمّل التطبيق',
     featuredTitle: 'ابدأ من هذه المدن',
     explore: 'استكشف',
     routesTitle: 'مسارات سياحية جاهزة',

@@ -94,6 +94,12 @@
   transition: background 0.2s;
 }
 
+.hub-hero-links a.hub-hero-app,
+.hub-hero-links a.hub-hero-app:hover {
+  background: #fff;
+  color: #5d4037;
+}
+
 .hub-hero-links a:hover {
   background: rgba(255, 255, 255, 0.26);
 }
