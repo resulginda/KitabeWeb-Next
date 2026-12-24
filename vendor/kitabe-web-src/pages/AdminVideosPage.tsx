@@ -50,6 +50,8 @@ type Board = {
   hasPicks: boolean;
   /** Bütün günlerde sırada bekleyen yeniden üretimler */
   waitingRenders?: number;
+  /** Gece üretimi sürüyor: sıradakiler 08:00'den sonra başlar */
+  nightProduction?: boolean;
   render: { reachable: boolean; busy?: boolean; queueLength?: number; current?: CurrentRender | null };
   summary: {
     videos: number;
@@ -321,6 +323,11 @@ export default function AdminVideosPage() {
 
       {error ? <p className="kb-fb-error" role="alert">{error}</p> : null}
       {notice ? <p className="kb-video-notice" role="status">{notice}</p> : null}
+      {board?.nightProduction && (board.waitingRenders ?? 0) > 0 ? (
+        <p className="kb-video-notice" role="status">
+          Gece üretimi sürüyor. Sıradaki {board.waitingRenders} yeniden üretim saat 08:00&apos;den sonra başlar.
+        </p>
+      ) : null}
       {!board && !error ? (
         <div className="kb-settings-loading">
           <div className="spinner" />
