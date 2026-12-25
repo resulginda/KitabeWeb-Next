@@ -43,6 +43,7 @@ import AdminFacebookSharePage from './pages/AdminFacebookSharePage';
 import AdminSocialVideoSharePage from './pages/AdminSocialVideoSharePage';
 import AdminVideosPage from './pages/AdminVideosPage';
 import AdminContactFormsPage from './pages/AdminContactFormsPage';
+import AdminResetMailsPage from './pages/AdminResetMailsPage';
 import AdminHubPage from './pages/AdminHubPage';
 import UserManagementPage from './pages/UserManagementPage';
 import AccountSettingsPage from './pages/AccountSettingsPage';
@@ -106,6 +107,7 @@ function AppContent() {
           />
           <Route path="/admin-videos" element={<AdminVideosPage />} />
           <Route path="/admin-contact-forms" element={<AdminContactFormsPage />} />
+          <Route path="/admin-reset-mails" element={<AdminResetMailsPage />} />
           <Route path="/user-management" element={<UserManagementPage />} />
           <Route path="/account-settings" element={<AccountSettingsPage />} />
           <Route path="/login" element={<LoginPage />} />

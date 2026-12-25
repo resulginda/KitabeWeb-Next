@@ -43,6 +43,7 @@ export default function AdminHubPage() {
         label: t('account.contactForms'),
         badge: contactFormsCount,
       },
+      { to: '/admin-reset-mails', icon: 'lock_reset', label: 'Şifre E-postaları' },
       {
         to: '/rating-approval',
         icon: 'star_rate',
