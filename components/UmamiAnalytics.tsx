@@ -6,6 +6,8 @@ const WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? '10c69709-aea4-4f
  * Kendi sunucumuzdaki ziyaretçi paneli: istatistik.kitabe.org (Umami).
  * Çerez kullanmaz ve IP saklamaz; bu yüzden çerez iznini beklemez.
  * Adresteki token vb. gitmesin diye yalnızca kampanya etiketleri gönderilir.
+ * Kayıtlar ilk dokunma, kaydırma, fare hareketi veya tuşa kadar bekletilir: sıradan
+ * Chrome gibi görünen botlar sayfayı açıp hiçbir şey yapmadan çıkıyor, onlar sayılmaz.
  */
 export function UmamiAnalytics() {
   return (
@@ -26,12 +28,22 @@ export function UmamiAnalytics() {
               var qs = kalan.toString();
               return u.pathname + (qs ? '?' + qs : '');
             };
+            var hareket = new Promise(function (tamam) {
+              if (navigator.userActivation && navigator.userActivation.hasBeenActive) return tamam();
+              var turler = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'];
+              var bitir = function (e) {
+                if (!e.isTrusted) return;
+                turler.forEach(function (t) { removeEventListener(t, bitir, true); });
+                tamam();
+              };
+              turler.forEach(function (t) { addEventListener(t, bitir, { capture: true, passive: true }); });
+            });
             window.kitabeUmami = function (tur, veri) {
               if (/^\\/(reset-password|verify-email)/.test(location.pathname)) return false;
               try { if (localStorage.getItem('kitabe_ga_optout') === '1') return false; } catch (e) {}
               veri.url = temiz(veri.url);
               veri.referrer = temiz(veri.referrer);
-              return veri;
+              return hareket.then(function () { return veri; });
             };
             var s = document.createElement('script');
             s.async = true;
