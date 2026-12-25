@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { encodePathSegments } from '@/lib/detectLocale';
 import { buildListingPath, getTaxonomyIndex } from '@/lib/listings';
+import { featuredFirst, isFeatured } from '@/lib/featuredPlaces';
 import { shouldIndexTaxonomy } from '@/lib/listingQuality';
 import { getPlaceIndex, LOCALES, type Locale } from '@/lib/places';
 
@@ -14,6 +15,7 @@ export async function generateSitemaps() {
     ...LOCALES.map((locale) => ({ id: locale })),
     { id: 'listings' },
     { id: 'home' },
+    { id: 'one-cikan' },
   ];
 }
 
@@ -102,6 +104,12 @@ export default async function sitemap({
         alternates: { languages },
       };
     });
+  }
+
+  // En bilinen yerler ayrı dosyada: Search Console'da dizine alınma oranı ayrıca izlenebilsin
+  if (id === 'one-cikan') {
+    const index = featuredFirst((await getPlaceIndex()).filter((p) => isFeatured(p.id)));
+    return (['tr', 'en'] as const).flatMap((locale) => placeEntriesForLocale(index, locale));
   }
 
   if (LOCALES.includes(id as Locale)) {

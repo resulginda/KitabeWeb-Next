@@ -6,10 +6,12 @@ import {
   type ListingPlace,
 } from './listings';
 import { encodePathSegments } from './detectLocale';
+import { featuredFirst, isFeatured } from './featuredPlaces';
 import { pickText, type Locale, type MultilingualText, type SeoPlace } from './places';
 import { getCityFilterChips, type FilterChip } from './taxonomyChips';
 
 const RELATED_LIMIT = 8;
+const FEATURED_LIMIT = 3;
 const CATEGORY_LINK_LIMIT = 3;
 
 export type PlaceRelated = {
@@ -91,10 +93,13 @@ export async function getPlaceRelated(place: SeoPlace, locale: Locale): Promise<
   if (districtChip) breadcrumb.push({ label: districtLabel, href: districtChip.href });
 
   const cityPlaces = (listing?.places ?? []).filter((p) => p.detailPath || p.placeSlug);
+  // Şehrin en bilinen yerleri her yer sayfasından link alır; kalan sıralar komşulara
+  const featured = featuredFirst(cityPlaces.filter((p) => p.id !== place.id && isFeatured(p.id))).slice(0, FEATURED_LIMIT);
+  const featuredIds = new Set(featured.map((p) => p.id));
   const sameDistrict = districtKey
-    ? cityPlaces.filter((p) => fold(pickListingText(p.district, locale)) === districtKey)
+    ? cityPlaces.filter((p) => !featuredIds.has(p.id) && fold(pickListingText(p.district, locale)) === districtKey)
     : [];
-  const related = neighborsAfter(sameDistrict, place.id, RELATED_LIMIT);
+  const related = [...featured, ...neighborsAfter(sameDistrict, place.id, RELATED_LIMIT - featured.length)];
   if (related.length < RELATED_LIMIT) {
     const taken = new Set([place.id, ...related.map((p) => p.id)]);
     const pool = cityPlaces.filter((p) => p.id === place.id || !taken.has(p.id));

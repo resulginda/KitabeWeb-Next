@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'crypto';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
+import { ALL_LISTINGS_TAG, cityTagFromPath } from '@/lib/cacheTags';
 
 function secretMatches(given: unknown, expected: string): boolean {
   if (typeof given !== 'string') return false;
@@ -77,14 +78,18 @@ export async function POST(req: NextRequest) {
   const purgeSitemap = body.purgeSitemap === true;
 
   if (tag) revalidateTag(tag);
-  if (paths) {
-    for (const p of paths) {
-      for (const variant of pathVariants(p)) revalidatePath(variant);
-    }
+  // Yer ve liste sayfaları şehir etiketiyle yenilenir. revalidatePath o sayfanın büyük liste dizinini de
+  // baştan çektirir, ortak etiket ise 18 bin sayfanın hepsini yeniden ürettirirdi.
+  const cityTags = new Set<string>();
+  for (const p of paths ?? []) {
+    const city = cityTagFromPath(p);
+    if (city) cityTags.add(city);
+    else for (const variant of pathVariants(p)) revalidatePath(variant);
   }
+  for (const t of cityTags) revalidateTag(t);
+  if (!tag && !paths?.length) revalidateTag(ALL_LISTINGS_TAG);
 
   revalidateTag('places-index');
-  revalidateTag('listings-index');
   if (purgeSitemap) {
     revalidatePath('/sitemap.xml');
   }

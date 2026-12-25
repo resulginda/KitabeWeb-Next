@@ -15,6 +15,7 @@ import {
 import { buildListingJsonLd, buildListingMetadata } from '@/lib/listingSeo';
 import { listingIntroParagraphs } from '@/lib/listingIntro';
 import {
+  buildListingPath,
   getListingAlternatePaths,
   getListingByFilter,
   isHubSegment,
@@ -25,6 +26,7 @@ import {
 import { buildPlaceJsonLd, buildPlaceMetadata, serializeJsonLd } from '@/lib/seo';
 import { PlaceDetailLayout } from '@/components/PlaceDetailLayout';
 import { getPlaceRelated } from '@/lib/placeRelated';
+import { featuredFirst } from '@/lib/featuredPlaces';
 import {
   getPlaceIndex,
   resolvePlaceForDetail,
@@ -122,8 +124,9 @@ async function renderListing(
 
   const [lead, ...guideParagraphs] = introParagraphs;
   const guideTitle = listingGuideTitle(data, locale);
-  const firstPlaces = data.places.slice(0, FIRST_GRID_COUNT);
-  const restPlaces = data.places.slice(FIRST_GRID_COUNT);
+  const places = featuredFirst(data.places);
+  const firstPlaces = places.slice(0, FIRST_GRID_COUNT);
+  const restPlaces = places.slice(FIRST_GRID_COUNT);
 
   return (
     <>
@@ -262,6 +265,12 @@ export default async function CitySegmentsPage({ params }: PageProps) {
 
   if (segs.length === 1 && isHubDashSegment(loc, segs[0])) {
     return renderListing(loc, city, [segs[0]], segs);
+  }
+
+  // Eski dil değiştirici hatasından kalan adresler (/en/mugla/[object Object]) şehrin listesine gider
+  if (/^(\[|%5B)object(%20| )Object(\]|%5D)$/i.test(segs[0] ?? '')) {
+    const listing = await getListingByFilter(loc, city, []);
+    if (listing) permanentRedirect(encodePathSegments(buildListingPath(loc, listing.citySlug)));
   }
 
   if (segs.length > 0) {

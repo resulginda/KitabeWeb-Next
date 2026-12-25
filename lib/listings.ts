@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { ALL_LISTINGS_TAG, cityTag } from './cacheTags';
 import { getCityLabel } from './citySlugLabel';
 import { fitMetaDescription } from './metaDescription';
 import {
@@ -172,7 +173,7 @@ export const getListingByFilter = cache(async (
   }
 
   const res = await fetchApi(`${API}/api/places/seo/filter?${qs}`, {
-    next: { tags: ['listings-index'], revalidate: 86400 },
+    next: { tags: [ALL_LISTINGS_TAG, cityTag(locale, citySlug)], revalidate: 86400 },
   }).catch((err) => tolerateDuringBuild(err, null));
   if (!res || res.status === 404) return null;
   if (!res.ok) {
@@ -207,7 +208,7 @@ export const getTaxonomyIndex = cache(async (): Promise<TaxonomyCombination[]> =
     for (const locale of LOCALES) {
       const qs = new URLSearchParams({ locale, minimal: '1' });
       const res = await fetchApi(`${API}/api/places/seo/taxonomy-index?${qs}`, {
-        next: { tags: ['listings-index'], revalidate: 86400 },
+        next: { tags: [ALL_LISTINGS_TAG], revalidate: 86400 },
       });
       if (!res.ok) {
         throw new ApiUnavailableError(`[listings] taxonomy-index HTTP ${res.status} (${locale})`);

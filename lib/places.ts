@@ -1,4 +1,5 @@
 import { cache } from 'react';
+import { cityTag } from './cacheTags';
 import { encodePathSegments } from './detectLocale';
 import { slugPathLookupVariants } from './turkishSlug';
 
@@ -19,7 +20,6 @@ export type MultilingualText = {
 export type PlaceIndexEntry = {
   id: string;
   slug: Record<string, string>;
-  city: MultilingualText;
   updatedAt: string;
 };
 
@@ -114,10 +114,9 @@ export const getPlaceIndex = cache(async (): Promise<PlaceIndexEntry[]> => {
     });
     if (!res.ok) throw new ApiUnavailableError(`[places] SEO index HTTP ${res.status}`);
     const json = await res.json();
-    return (json.data ?? []).map((row: { id: string; slug: Record<string, string>; city: MultilingualText; updatedAt: string }) => ({
+    return (json.data ?? []).map((row: { id: string; slug: Record<string, string>; updatedAt: string }) => ({
       id: row.id,
       slug: row.slug ?? {},
-      city: row.city ?? {},
       updatedAt: row.updatedAt,
     }));
   } catch (err) {
@@ -148,7 +147,7 @@ export const getPlaceBySlug = cache(async (
   if ([city, slug].some((s) => !s || s.length > 300 || /^\.+$/.test(s))) return null;
 
   const url = `${API}/api/places/by-slug/${locale}/${encodeURIComponent(city)}/${encodeURIComponent(slug)}`;
-  const res = await fetchApi(url, { next: { revalidate: 86400 } }).catch((err) =>
+  const res = await fetchApi(url, { next: { tags: [cityTag(locale, city)], revalidate: 86400 } }).catch((err) =>
     tolerateDuringBuild(err, null)
   );
   if (!res || res.status === 404) return null;
@@ -165,7 +164,7 @@ export const getPlaceBySlug = cache(async (
 export const getPlaceById = cache(async (id: string): Promise<SeoPlace | null> => {
   if (!/^[\w-]{1,128}$/.test(id)) return null;
   const res = await fetchApi(`${API}/api/places/${id}`, {
-    next: { revalidate: 86400 },
+    next: { tags: [`place:${id}`], revalidate: 86400 },
   }).catch((err) => tolerateDuringBuild(err, null));
   if (!res || res.status === 404) return null;
   if (!res.ok) {
