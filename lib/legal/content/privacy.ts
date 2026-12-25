@@ -72,7 +72,10 @@ export const PRIVACY_CONTENT: LegalContentMap = {
       {
         title: 'Hesap Silme',
         paragraphs: [
-          'Hesabınızı uygulama içinden Hesap Ayarları → Hesabımı Sil ile veya info@kitabe.org adresine yazarak kalıcı olarak silebilirsiniz.',
+          'Kitabe (KitabeApp) hesabınızı uygulama içinden Hesap Ayarları → Hesabımı Sil ile ya da kitabe.org/delete-account adresinde giriş yaparak kalıcı olarak silebilirsiniz. Giriş yapamıyorsanız kayıtlı e-posta adresinizden info@kitabe.org adresine yazın.',
+          'Silinenler: ad, e-posta, şifre, profil fotoğrafı, favoriler, ziyaretler ve damgalar, puan ve yorumlar, fotoğraf gönderim kayıtları, yayımlanmamış yer önerileri ve hesabınızla gönderdiğiniz iletişim formları.',
+          'Kalanlar: yayımlanmış yer bilgileri ve fotoğraflar, adınız ve e-postanız olmadan. Yedek kopyalar ve yasal olarak saklanması gereken kayıtlar, saklama süreleri dolunca silinir.',
+          'Hesabınızı silmeden yalnızca bazı verilerinizin (örneğin konum kayıtlı ziyaretler, yorumlar ya da fotoğraflar) silinmesini istemek için info@kitabe.org adresine hangi verileri istediğinizi yazın.',
         ],
       },
       {
@@ -151,7 +154,10 @@ export const PRIVACY_CONTENT: LegalContentMap = {
       {
         title: 'Account Deletion',
         paragraphs: [
-          'Delete your account in app settings or email info@kitabe.org. Deletion is permanent.',
+          'You can permanently delete your Kitabe (KitabeApp) account in the app under Account Settings → Delete My Account, or by signing in at kitabe.org/delete-account. If you cannot sign in, email info@kitabe.org from your registered address.',
+          'Deleted: name, email, password, profile photo, favourites, visits and stamps, ratings and comments, photo submission records, unpublished place suggestions, and contact forms sent from your account.',
+          'Kept: published place information and photos, without your name or email. Backup copies and records we must keep by law are deleted when their retention period ends.',
+          'To have only some of your data deleted (for example visits with location, comments or photos) without deleting your account, email info@kitabe.org and tell us which data.',
         ],
       },
       {
@@ -227,7 +233,12 @@ export const PRIVACY_CONTENT: LegalContentMap = {
       },
       {
         title: 'Удаление аккаунта',
-        paragraphs: ['В настройках приложения или по адресу info@kitabe.org'],
+        paragraphs: [
+          'Вы можете навсегда удалить аккаунт Kitabe (KitabeApp) в настройках аккаунта в приложении или войдя на странице kitabe.org/delete-account. Если войти не удаётся, напишите на info@kitabe.org с адреса, указанного при регистрации.',
+          'Удаляются: имя, электронная почта, пароль, фото профиля, избранное, посещения и штампы, оценки и комментарии, записи об отправленных фотографиях, неопубликованные предложения мест и обращения, отправленные из аккаунта.',
+          'Сохраняются: опубликованные сведения о местах и фотографии, без вашего имени и почты. Резервные копии и записи, которые мы обязаны хранить по закону, удаляются по окончании срока хранения.',
+          'Чтобы удалить только часть данных (например, посещения с координатами, комментарии или фотографии), не удаляя аккаунт, напишите на info@kitabe.org, какие данные нужно удалить.',
+        ],
       },
       {
         title: 'Контакты',
@@ -302,7 +313,12 @@ export const PRIVACY_CONTENT: LegalContentMap = {
       },
       {
         title: 'حذف الحساب',
-        paragraphs: ['من إعدادات التطبيق أو عبر info@kitabe.org'],
+        paragraphs: [
+          'يمكنك حذف حسابك في Kitabe (KitabeApp) نهائيًا من إعدادات الحساب في التطبيق، أو بتسجيل الدخول في الصفحة kitabe.org/delete-account. إذا تعذّر عليك تسجيل الدخول فراسلنا على info@kitabe.org من بريدك المسجّل.',
+          'ما يُحذف: الاسم والبريد الإلكتروني وكلمة المرور وصورة الملف الشخصي والمفضلة والزيارات والأختام والتقييمات والتعليقات وسجلات الصور المرسلة واقتراحات الأماكن غير المنشورة ونماذج الاتصال المرسلة من حسابك.',
+          'ما يبقى: معلومات الأماكن والصور المنشورة، من دون اسمك أو بريدك. أما النسخ الاحتياطية والسجلات التي يلزمنا القانون بحفظها فتُحذف عند انتهاء مدة حفظها.',
+          'لحذف بعض بياناتك فقط (مثل الزيارات المقترنة بالموقع أو التعليقات أو الصور) من دون حذف حسابك، راسلنا على info@kitabe.org واذكر البيانات المطلوبة.',
+        ],
       },
       {
         title: 'اتصل بنا',
