@@ -40,4 +40,5 @@ COPY --from=builder --chown=nextjs:nodejs /app/dedupe-redirect-headers.js ./dedu
 
 USER nextjs
 EXPOSE 3000
-CMD ["node", "-r", "./dedupe-redirect-headers.js", "server.js"]
+# Node 20 bir adrese bağlanmayı 250 ms sonra bırakıyor; sunucu yoğunken API istekleri ETIMEDOUT ile düşüyordu.
+CMD ["node", "--network-family-autoselection-attempt-timeout=2500", "-r", "./dedupe-redirect-headers.js", "server.js"]
