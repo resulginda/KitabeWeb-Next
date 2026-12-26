@@ -267,8 +267,8 @@ export default async function CitySegmentsPage({ params }: PageProps) {
     return renderListing(loc, city, [segs[0]], segs);
   }
 
-  // Eski dil değiştirici hatasından kalan adresler (/en/mugla/[object Object]) şehrin listesine gider
-  if (/^(\[|%5B)object(%20| )Object(\]|%5D)$/i.test(segs[0] ?? '')) {
+  // Yalın şehir adresi (/tr/istanbul) ve eski dil değiştirici hatasından kalan /en/mugla/[object Object] şehrin listesine gider
+  if (segs.length === 0 || /^(\[|%5B)object(%20| )Object(\]|%5D)$/i.test(segs[0] ?? '')) {
     const listing = await getListingByFilter(loc, city, []);
     if (listing) permanentRedirect(encodePathSegments(buildListingPath(loc, listing.citySlug)));
   }
