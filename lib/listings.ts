@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { ALL_LISTINGS_TAG, cityTag } from './cacheTags';
+import { localizeCityName } from './cityNames';
 import { getCityLabel } from './citySlugLabel';
 import { fitMetaDescription } from './metaDescription';
 import {
@@ -97,7 +98,7 @@ function normalizeTaxonomyCombination(raw: RawTaxonomyCombination): TaxonomyComb
     categorySlug: raw.categorySlug ?? null,
     placeCount: raw.placeCount,
     labels: {
-      city: raw.labels?.city ?? getCityLabel(raw.citySlug, raw.locale),
+      city: localizeCityName(raw.labels?.city ?? getCityLabel(raw.citySlug, raw.locale), raw.locale),
       district: raw.labels?.district ?? null,
       category: raw.labels?.category ?? null,
     },
@@ -181,7 +182,10 @@ export const getListingByFilter = cache(async (
     return null;
   }
   const json = await res.json();
-  return json.data ?? null;
+  const data: ListingFilterResult | null = json.data ?? null;
+  if (data?.labels?.city) data.labels.city = localizeCityName(data.labels.city, locale);
+  for (const b of data?.breadcrumb ?? []) b.label = localizeCityName(b.label, locale);
+  return data;
 });
 
 /** Backend'i aynı anda onlarca büyük şehir isteğiyle boğmamak için. */
