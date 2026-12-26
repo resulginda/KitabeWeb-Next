@@ -1,5 +1,6 @@
 import { FEATURED_EXPLORE_CITIES } from '@kitabe/data/featuredExploreCities';
 import { TURKIYE_ILLER } from '@kitabe/data/turkiyeIllerIlceler';
+import { localizeCityName } from './cityNames';
 import type { Locale } from './places';
 
 export function cityNameToSlug(name: string): string {
@@ -82,9 +83,8 @@ export function getCityLabel(citySlug: string, locale: Locale): string {
 
   const tr = SLUG_TO_TR[slug] ?? LEGACY_SLUG_TO_TR[slug];
   if (tr) {
-    if (locale === 'tr') return tr;
     if (locale === 'en') return asciiLabel(tr);
-    return tr;
+    return localizeCityName(tr, locale);
   }
 
   return titleCaseSlug(slug);

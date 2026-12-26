@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { TURKIYE_ILCELER } from '@kitabe/data/turkiyeIllerIlceler';
 import { getCityLabel } from './citySlugLabel';
 import { encodePathSegments } from './detectLocale';
+import { localizeDistrictName } from './districtNames';
 import {
   buildListingPath,
   getTaxonomyIndex,
@@ -148,9 +149,10 @@ function chipHref(locale: Locale, citySlug: string, filter: string[]): string {
 /** Şehir hub sayfası için ilçe + kategori çipleri. */
 export const getCityFilterChips = cache(async (
   locale: Locale,
-  citySlug: string
+  citySlug: string,
+  index?: TaxonomyCombination[]
 ): Promise<CityChips> => {
-  const all = await getTaxonomyIndex();
+  const all = index ?? (await getTaxonomyIndex());
   const localeCombos = all.filter((c) => c.locale === locale);
   const categorySlugs = buildCategorySlugSet(localeCombos);
   const cityCombos = localeCombos.filter((c) => c.citySlug === citySlug);
@@ -174,9 +176,11 @@ export const getCityFilterChips = cache(async (
         href: chipHref(locale, citySlug, [slug]),
       });
     } else {
+      // groupKey: TR şehir | TR ilçe | kategori
+      const trName = combo.groupKey?.split('|')[1] || districtLabels.get(slug.toLowerCase()) || titleCase(slug);
       districts.push({
         slug,
-        label: districtLabels.get(slug.toLowerCase()) ?? titleCase(slug),
+        label: localizeDistrictName(trName, locale),
         count: combo.placeCount,
         href: chipHref(locale, citySlug, [slug]),
       });

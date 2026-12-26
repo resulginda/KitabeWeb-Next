@@ -36,14 +36,17 @@ const CITY_ALIASES: Record<string, string> = {
  * Yerler TR listesinden okunur; yanıt her dilin ad ve slug'ını taşır.
  */
 async function buildIndex(locale: Locale): Promise<SearchEntry[]> {
+  // Route handler'da React cache() çalışmaz: dizin (~5 MB JSON) bir kez okunup elden verilir,
+  // il başına yeniden okunursa süreç dakikalarca kilitleniyor.
   const all = await getTaxonomyIndex();
   const hubsOf = (l: Locale) => all.filter((c) => c.locale === l && c.filter.length === 0);
   const localeHubs = new Map(hubsOf(locale).map((c) => [c.citySlug, c]));
   const localeSlugs = new Set(localeHubs.keys());
+  const hubByGroup = new Map(hubsOf(locale).filter((c) => c.groupKey).map((c) => [c.groupKey, c]));
   const cities = hubsOf('tr')
     .map((tr) => {
       const slug = localeCitySlug(tr.citySlug, localeSlugs);
-      const hub = slug ? localeHubs.get(slug) : undefined;
+      const hub = (tr.groupKey && hubByGroup.get(tr.groupKey)) || (slug ? localeHubs.get(slug) : undefined);
       return hub ? { trSlug: tr.citySlug, hub, label: getCityLabel(tr.citySlug, locale) } : null;
     })
     .filter((c): c is { trSlug: string; hub: TaxonomyCombination; label: string } => Boolean(c))
@@ -65,7 +68,7 @@ async function buildIndex(locale: Locale): Promise<SearchEntry[]> {
   const results = await mapWithConcurrency(cities, CONCURRENCY, async (city) => {
     const [listing, chips] = await Promise.all([
       getListingByFilter('tr', city.trSlug, []).catch(() => null),
-      getCityFilterChips(locale, city.hub.citySlug).catch(() => null),
+      getCityFilterChips(locale, city.hub.citySlug, all).catch(() => null),
     ]);
     return { city: city.label, listing, chips };
   });
@@ -89,12 +92,25 @@ async function buildIndex(locale: Locale): Promise<SearchEntry[]> {
   return entries;
 }
 
+/** Aynı anda gelen istekler tek hazırlığı bekler, farklı diller sırayla hazırlanır. */
+const pending = new Map<Locale, Promise<SearchEntry[]>>();
+let queue: Promise<unknown> = Promise.resolve();
+
+function buildIndexOnce(locale: Locale): Promise<SearchEntry[]> {
+  const running = pending.get(locale);
+  if (running) return running;
+  const job = queue.then(() => buildIndex(locale)).finally(() => pending.delete(locale));
+  queue = job.catch(() => undefined);
+  pending.set(locale, job);
+  return job;
+}
+
 export async function GET(_request: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!LOCALES.includes(locale as Locale)) {
     return NextResponse.json({ error: 'invalid locale' }, { status: 404 });
   }
-  const entries = await buildIndex(locale as Locale);
+  const entries = await buildIndexOnce(locale as Locale);
   return NextResponse.json(entries, {
     headers: { 'Cache-Control': 'public, max-age=3600, s-maxage=21600, stale-while-revalidate=86400' },
   });
