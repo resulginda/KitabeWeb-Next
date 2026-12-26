@@ -40,10 +40,11 @@ async function buildIndex(locale: Locale): Promise<SearchEntry[]> {
   const hubsOf = (l: Locale) => all.filter((c) => c.locale === l && c.filter.length === 0);
   const localeHubs = new Map(hubsOf(locale).map((c) => [c.citySlug, c]));
   const localeSlugs = new Set(localeHubs.keys());
+  const hubByGroup = new Map(hubsOf(locale).filter((c) => c.groupKey).map((c) => [c.groupKey, c]));
   const cities = hubsOf('tr')
     .map((tr) => {
       const slug = localeCitySlug(tr.citySlug, localeSlugs);
-      const hub = slug ? localeHubs.get(slug) : undefined;
+      const hub = (tr.groupKey && hubByGroup.get(tr.groupKey)) || (slug ? localeHubs.get(slug) : undefined);
       return hub ? { trSlug: tr.citySlug, hub, label: getCityLabel(tr.citySlug, locale) } : null;
     })
     .filter((c): c is { trSlug: string; hub: TaxonomyCombination; label: string } => Boolean(c))

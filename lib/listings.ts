@@ -1,7 +1,8 @@
 import { cache } from 'react';
 import { ALL_LISTINGS_TAG, cityTag } from './cacheTags';
-import { localizeCityName } from './cityNames';
-import { getCityLabel } from './citySlugLabel';
+import { localizeCityName, withLocalPlaceNames } from './cityNames';
+import { cityNameToSlug, getCityLabel } from './citySlugLabel';
+import { localizeDistrictName } from './districtNames';
 import { fitMetaDescription } from './metaDescription';
 import {
   ApiUnavailableError,
@@ -87,6 +88,9 @@ type RawTaxonomyCombination = Partial<TaxonomyCombination> & {
 
 function normalizeTaxonomyCombination(raw: RawTaxonomyCombination): TaxonomyCombination {
   const filter = raw.filter ?? [];
+  // Kiril/Arap harfli slug'dan ad üretilemez (каисери); TR il adı groupKey'in başında
+  const trCity = raw.groupKey?.split('|')[0];
+  const labelSlug = trCity ? cityNameToSlug(trCity) : raw.citySlug;
   return {
     locale: raw.locale,
     citySlug: raw.citySlug,
@@ -98,8 +102,8 @@ function normalizeTaxonomyCombination(raw: RawTaxonomyCombination): TaxonomyComb
     categorySlug: raw.categorySlug ?? null,
     placeCount: raw.placeCount,
     labels: {
-      city: localizeCityName(raw.labels?.city ?? getCityLabel(raw.citySlug, raw.locale), raw.locale),
-      district: raw.labels?.district ?? null,
+      city: localizeCityName(raw.labels?.city ?? getCityLabel(labelSlug, raw.locale), raw.locale),
+      district: raw.labels?.district ? localizeDistrictName(raw.labels.district, raw.locale) : null,
       category: raw.labels?.category ?? null,
     },
     lastModified: raw.lastModified,
@@ -184,7 +188,9 @@ export const getListingByFilter = cache(async (
   const json = await res.json();
   const data: ListingFilterResult | null = json.data ?? null;
   if (data?.labels?.city) data.labels.city = localizeCityName(data.labels.city, locale);
-  for (const b of data?.breadcrumb ?? []) b.label = localizeCityName(b.label, locale);
+  if (data?.labels?.district) data.labels.district = localizeDistrictName(data.labels.district, locale);
+  for (const b of data?.breadcrumb ?? []) b.label = localizeDistrictName(localizeCityName(b.label, locale), locale);
+  if (data?.places) data.places = data.places.map((p) => withLocalPlaceNames(p));
   return data;
 });
 
