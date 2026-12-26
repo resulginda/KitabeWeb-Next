@@ -5,6 +5,7 @@ import { SiteErrorList, type SiteError } from './SiteErrorList';
 type LongVideo = {
   id: string;
   city: string;
+  lang?: 'tr' | 'ru';
   status: 'producing' | 'review' | 'approved' | 'publishing' | 'published' | 'failed' | 'publish_failed' | 'rejected';
   waitsForMorning?: boolean;
   note: string | null;
@@ -73,6 +74,9 @@ export function LongVideoPanel({ api }: { api: Api }) {
 
   const shown = (videos ?? []).filter((v) => v.status !== 'rejected');
   const producing = shown.some((v) => v.status === 'producing');
+  /** Aynı şehrin daha yeni bir Rusça videosu varsa yeniden istenmez */
+  const hasRussian = (v: LongVideo) => shown.some((r) => r.lang === 'ru' && r.city === v.city && r.createdAt > v.createdAt);
+  const label = (v: LongVideo) => (v.lang === 'ru' ? `${v.city} (Rusça)` : v.city);
 
   return (
     <section className="kb-video-slot" aria-label="Haftalık uzun video">
@@ -93,8 +97,9 @@ export function LongVideoPanel({ api }: { api: Api }) {
       ) : null}
       {shown.map((v) => (
         <article key={v.id} className="kb-video-card kb-long-video">
-          <strong>{v.title || v.city}</strong>
+          <strong>{v.title || label(v)}</strong>
           <div className="kb-video-badges">
+            <span className="kb-video-badge is-idle">{v.lang === 'ru' ? 'Rusça' : 'Türkçe'}</span>
             <span className={`kb-video-badge is-${STATUS[v.status][1]}`}>{v.waitsForMorning ? "Sırada, 08.00'de başlayacak" : STATUS[v.status][0]}</span>
             {v.durationSec ? (
               <span className="kb-video-badge is-idle">
@@ -159,7 +164,7 @@ export function LongVideoPanel({ api }: { api: Api }) {
                 onClick={() =>
                   void send(
                     `/${v.id}/approve`,
-                    `${v.city} videosu YouTube'da herkese açık paylaşılsın mı?${
+                    `${label(v)} videosu YouTube'da herkese açık paylaşılsın mı?${
                       v.uncertain ? '\n\nDİKKAT: Önceki deneme yarıda kaldı, video yayınlanmış olabilir. Önce kanalı kontrol edin.' : ''
                     }`
                   )
@@ -176,7 +181,7 @@ export function LongVideoPanel({ api }: { api: Api }) {
                   const note = (notes[v.id] ?? '').trim();
                   void send(
                     `/${v.id}/redo`,
-                    note ? 'Metin isteğinize göre düzeltilip video yeniden hazırlansın mı?' : `${v.city} videosu baştan hazırlansın mı? Yerler ve metin değişebilir.`,
+                    note ? 'Metin isteğinize göre düzeltilip video yeniden hazırlansın mı?' : `${label(v)} videosu baştan hazırlansın mı? Yerler ve metin değişebilir.`,
                     { note }
                   );
                 }}
@@ -184,8 +189,17 @@ export function LongVideoPanel({ api }: { api: Api }) {
                 {(notes[v.id] ?? '').trim() ? 'Düzelt ve yeniden hazırla' : 'Baştan hazırla'}
               </button>
             ) : null}
+            {v.lang === 'tr' && ['approved', 'publishing', 'published'].includes(v.status) && !producing && !hasRussian(v) ? (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void send(`/${v.id}/translate`, `${v.city} videosunun Rusçası hazırlansın mı? En çok 1 dolar harcanır. Siz onaylamadan yayınlanmaz. 21.10 ile 08.00 arasında başlatırsanız sabahı bekler.`)}
+              >
+                Rusçasını hazırla
+              </button>
+            ) : null}
             {['review', 'failed', 'publish_failed'].includes(v.status) ? (
-              <button type="button" disabled={busy} onClick={() => void send(`/${v.id}/reject`, `${v.city} videosu listeden kaldırılsın mı? Paylaşılmaz.`)}>
+              <button type="button" disabled={busy} onClick={() => void send(`/${v.id}/reject`, `${label(v)} videosu listeden kaldırılsın mı? Paylaşılmaz.`)}>
                 Reddet
               </button>
             ) : null}
