@@ -6,6 +6,7 @@ type LongVideo = {
   id: string;
   city: string;
   status: 'producing' | 'review' | 'approved' | 'publishing' | 'published' | 'failed' | 'publish_failed' | 'rejected';
+  waitsForMorning?: boolean;
   note: string | null;
   error: string | null;
   uncertain: boolean;
@@ -84,7 +85,7 @@ export function LongVideoPanel({ api }: { api: Api }) {
           <button
             type="button"
             disabled={busy}
-            onClick={() => void send('/start', 'Sıradaki şehir için uzun video şimdi hazırlansın mı? Bu sırada günlük videolar bekler.')}
+            onClick={() => void send('/start', 'Sıradaki şehir için uzun video şimdi hazırlansın mı? Bu sırada günlük videolar bekler. 21.10 ile 08.00 arasında başlatırsanız video sabahı bekler.')}
           >
             Şimdi yeni video hazırla
           </button>
@@ -94,7 +95,7 @@ export function LongVideoPanel({ api }: { api: Api }) {
         <article key={v.id} className="kb-video-card kb-long-video">
           <strong>{v.title || v.city}</strong>
           <div className="kb-video-badges">
-            <span className={`kb-video-badge is-${STATUS[v.status][1]}`}>{STATUS[v.status][0]}</span>
+            <span className={`kb-video-badge is-${STATUS[v.status][1]}`}>{v.waitsForMorning ? "Sırada, 08.00'de başlayacak" : STATUS[v.status][0]}</span>
             {v.durationSec ? (
               <span className="kb-video-badge is-idle">
                 {Math.floor(v.durationSec / 60)} dk {v.durationSec % 60} sn
