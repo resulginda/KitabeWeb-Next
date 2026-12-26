@@ -2,7 +2,6 @@ import { cache } from 'react';
 import { TURKIYE_ILCELER } from '@kitabe/data/turkiyeIllerIlceler';
 import { getCityLabel } from './citySlugLabel';
 import { encodePathSegments } from './detectLocale';
-import { localizeDistrictName } from './districtNames';
 import {
   buildListingPath,
   getTaxonomyIndex,
@@ -175,11 +174,9 @@ export const getCityFilterChips = cache(async (
         href: chipHref(locale, citySlug, [slug]),
       });
     } else {
-      // groupKey: TR şehir | TR ilçe | kategori
-      const trName = combo.groupKey?.split('|')[1] || districtLabels.get(slug.toLowerCase()) || titleCase(slug);
       districts.push({
         slug,
-        label: localizeDistrictName(trName, locale),
+        label: districtLabels.get(slug.toLowerCase()) ?? titleCase(slug),
         count: combo.placeCount,
         href: chipHref(locale, citySlug, [slug]),
       });

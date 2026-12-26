@@ -1,4 +1,3 @@
-import { localizeDistrictName } from './districtNames';
 import type { Locale } from './places';
 
 /** 81 ilin Rusça ve Arapça adı. Veride bu dillerin yerinde çoğu zaman Türkçe ad duruyor. */
@@ -94,17 +93,11 @@ export function localizeCityName(name: string, locale: Locale): string {
   return CITY_NAMES[key][locale === 'ru' ? 0 : 1];
 }
 
-/** API'den gelen yerin il ve ilçe adını düzeltir. Adresler slug'dan üretilir, bundan etkilenmez. */
-export function withLocalPlaceNames<T extends { city?: unknown; district?: unknown } | null>(place: T): T {
-  if (!place) return place;
-  const fix = (field: unknown, localize: typeof localizeCityName) => {
-    if (!field || typeof field !== 'object') return field;
-    const f = field as Partial<Record<Locale, string>>;
-    const pick = (l: 'ru' | 'ar') => localize(f[l] || f.tr || '', l) || f[l];
-    return { ...f, ru: pick('ru'), ar: pick('ar') };
-  };
-  const out = { ...place };
-  if (place.city) out.city = fix(place.city, localizeCityName);
-  if (place.district) out.district = fix(place.district, localizeDistrictName);
-  return out;
+/** API'den gelen yerin il adını düzeltir. Adresler slug'dan üretilir, bundan etkilenmez. */
+export function withCityNames<T extends { city?: unknown } | null>(place: T): T {
+  const city = place?.city;
+  if (!place || !city || typeof city !== 'object') return place;
+  const c = city as Partial<Record<Locale, string>>;
+  const fix = (l: 'ru' | 'ar') => localizeCityName(c[l] || c.tr || '', l) || c[l];
+  return { ...place, city: { ...c, ru: fix('ru'), ar: fix('ar') } };
 }

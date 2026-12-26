@@ -1,6 +1,6 @@
 import { cache } from 'react';
 import { cityTag } from './cacheTags';
-import { withLocalPlaceNames } from './cityNames';
+import { withCityNames } from './cityNames';
 import { encodePathSegments } from './detectLocale';
 import { slugPathLookupVariants } from './turkishSlug';
 
@@ -159,7 +159,7 @@ export const getPlaceBySlug = cache(async (
     return null;
   }
   const json = await res.json();
-  return withLocalPlaceNames<SeoPlace | null>(json.data ?? null);
+  return withCityNames<SeoPlace | null>(json.data ?? null);
 });
 
 export const getPlaceById = cache(async (id: string): Promise<SeoPlace | null> => {
@@ -173,7 +173,7 @@ export const getPlaceById = cache(async (id: string): Promise<SeoPlace | null> =
     return null;
   }
   const json = await res.json();
-  return withLocalPlaceNames<SeoPlace | null>(json.data ?? null);
+  return withCityNames<SeoPlace | null>(json.data ?? null);
 });
 
 /** Kiril/Arap slug API eşleşmezse SEO index + id ile yedek çözüm */
