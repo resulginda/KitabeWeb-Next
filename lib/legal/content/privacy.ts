@@ -58,7 +58,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         paragraphs: [
           'Bir yerde damga aldığınızda yeri, tarihi ve o anki konumunuzu kaydederiz. Konum, gerçekten orada olduğunuzu doğrulamak için kullanılır.',
           'Gezi günlüğüne not ve fotoğraf eklemek isteğe bağlıdır. Bunları uygulamada yalnızca siz görürsünüz; başka kullanıcılara gösterilmez ve reklam için kullanılmaz. Bir paylaşım kartı oluşturup gönderirseniz, karttaki bilgileri seçtiğiniz kişiler veya uygulamalar da görür.',
-          'Günlük kayıtları kendi sunucumuzda saklanır. Fotoğrafın içindeki konum ve cihaz bilgisi, fotoğraf kaydedilmeden önce silinir.',
+          'Günlük kayıtları kendi sunucumuzda, yedekleri ise en fazla 14 gün boyunca Cloudflare depolama hizmetinde saklanır. Fotoğrafın içindeki konum ve cihaz bilgisi, fotoğraf kaydedilmeden önce silinir.',
           'Notu ve fotoğrafı istediğiniz zaman günlükten silebilirsiniz. Hesabınızı silerseniz hepsi silinir; yedek kopyalardakiler yedeklerin süresi dolunca silinir.',
           'Lütfen günlüğe başkalarının özel bilgilerini ya da sağlık gibi hassas bilgileri yazmayın.',
         ],
@@ -151,7 +151,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         paragraphs: [
           'When you collect a stamp at a place, we record the place, the date and your location at that moment. The location is used to check that you were really there.',
           'Adding notes and photos to the travel diary is optional. In the app, only you can see them; they are not shown to other users or used for advertising. If you create and send a share card, the people or apps you choose will also see what is on the card.',
-          'Diary entries are stored on our own server. Location and device details inside a photo are removed before the photo is saved.',
+          'Diary entries are stored on our own server, and backup copies are kept in Cloudflare storage for up to 14 days. Location and device details inside a photo are removed before the photo is saved.',
           'You can delete a note or photo from the diary at any time. If you delete your account, all of them are deleted; copies in backups are deleted when the backups expire.',
           'Please do not write other people\'s private information, or sensitive information such as health details, in the diary.',
         ],
@@ -243,7 +243,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         paragraphs: [
           'Когда вы получаете штамп, мы сохраняем место, дату и ваше местоположение в этот момент. Местоположение нужно, чтобы проверить, что вы действительно были там.',
           'Добавлять в дневник заметки и фотографии необязательно. В приложении их видите только вы: они не показываются другим пользователям и не используются для рекламы. Если вы создадите карточку и отправите её, её содержимое увидят и те люди или приложения, которые вы выбрали.',
-          'Записи дневника хранятся на нашем собственном сервере. Сведения о местоположении и устройстве удаляются из фотографии до её сохранения.',
+          'Записи дневника хранятся на нашем собственном сервере, а резервные копии — до 14 дней в хранилище Cloudflare. Сведения о местоположении и устройстве удаляются из фотографии до её сохранения.',
           'Заметку или фотографию можно удалить из дневника в любое время. При удалении аккаунта удаляются все записи; копии в резервных архивах удаляются по окончании срока их хранения.',
           'Пожалуйста, не записывайте в дневник личные данные других людей и чувствительные сведения, например о здоровье.',
         ],
@@ -333,7 +333,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         paragraphs: [
           'عندما تحصل على ختم في مكان ما نسجل المكان والتاريخ وموقعك في تلك اللحظة. ويُستخدم الموقع للتحقق من أنك كنت هناك فعلًا.',
           'إضافة الملاحظات والصور إلى مذكرات السفر اختيارية. ولا يراها في التطبيق أحد سواك، فلا تُعرض على مستخدمين آخرين ولا تُستخدم للإعلانات. وإذا أنشأت بطاقة مشاركة وأرسلتها فسيرى محتواها أيضًا الأشخاص أو التطبيقات التي اخترتها.',
-          'تُحفظ المذكرات على خادمنا الخاص. وتُحذف من الصورة بيانات الموقع والجهاز قبل حفظها.',
+          'تُحفظ المذكرات على خادمنا الخاص، وتُحفظ نسخها الاحتياطية في خدمة تخزين Cloudflare لمدة لا تتجاوز 14 يومًا. وتُحذف من الصورة بيانات الموقع والجهاز قبل حفظها.',
           'يمكنك حذف أي ملاحظة أو صورة من المذكرات في أي وقت. وإذا حذفت حسابك حُذفت كلها، أما النسخ الاحتياطية فتُحذف عند انتهاء مدة حفظها.',
           'نرجو ألا تكتب في المذكرات معلومات خاصة بالآخرين أو معلومات حساسة مثل البيانات الصحية.',
         ],
