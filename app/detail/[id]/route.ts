@@ -5,6 +5,7 @@ import {
   isSupportedLocale,
   slugPathForLocale,
 } from '@/lib/detectLocale';
+import { SITE_URL } from '@/lib/og';
 import { getPlaceById, type Locale } from '@/lib/places';
 
 /** Eski /detail/:id deep link'lerini slug URL'ye yönlendirir (çerez yazabilmek için route handler). */
@@ -26,7 +27,8 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ id: 
     return new NextResponse('Not found', { status: 404 });
   }
 
-  const response = NextResponse.redirect(new URL(target, req.url), 308);
+  // req.url sunucuda 0.0.0.0:3000 olur; adres açık site adresiyle kurulmalı
+  const response = NextResponse.redirect(new URL(target, SITE_URL), 308);
   if (!saved) {
     response.cookies.set(LOCALE_COOKIE, preferred, {
       path: '/',
