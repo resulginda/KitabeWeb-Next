@@ -54,6 +54,16 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Ziyaretler ve Gezi Günlüğü',
+        paragraphs: [
+          'Bir yerde damga aldığınızda yeri, tarihi ve o anki konumunuzu kaydederiz. Konum, gerçekten orada olduğunuzu doğrulamak için kullanılır.',
+          'Gezi günlüğüne not ve fotoğraf eklemek isteğe bağlıdır. Bunları uygulamada yalnızca siz görürsünüz; başka kullanıcılara gösterilmez ve reklam için kullanılmaz. Bir paylaşım kartı oluşturup gönderirseniz, karttaki bilgileri seçtiğiniz kişiler veya uygulamalar da görür.',
+          'Günlük kayıtları kendi sunucumuzda saklanır. Fotoğrafın içindeki konum ve cihaz bilgisi, fotoğraf kaydedilmeden önce silinir.',
+          'Notu ve fotoğrafı istediğiniz zaman günlükten silebilirsiniz. Hesabınızı silerseniz hepsi silinir; yedek kopyalardakiler yedeklerin süresi dolunca silinir.',
+          'Lütfen günlüğe başkalarının özel bilgilerini ya da sağlık gibi hassas bilgileri yazmayın.',
+        ],
+      },
+      {
         title: 'Veri Saklama',
         paragraphs: [
           'Kişisel verileriniz, işleme amacının gerektirdiği süre boyunca ve yasal saklama sürelerine uygun olarak muhafaza edilir.',
@@ -73,7 +83,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Hesap Silme',
         paragraphs: [
           'Kitabe (KitabeApp) hesabınızı uygulama içinden Hesap Ayarları → Hesabımı Sil ile ya da kitabe.org/delete-account adresinde giriş yaparak kalıcı olarak silebilirsiniz. Giriş yapamıyorsanız kayıtlı e-posta adresinizden info@kitabe.org adresine yazın.',
-          'Silinenler: ad, e-posta, şifre, profil fotoğrafı, favoriler, ziyaretler ve damgalar, puan ve yorumlar, fotoğraf gönderim kayıtları, yayımlanmamış yer önerileri ve hesabınızla gönderdiğiniz iletişim formları.',
+          'Silinenler: ad, e-posta, şifre, profil fotoğrafı, favoriler, ziyaretler ve damgalar, günlük notları ve fotoğrafları, puan ve yorumlar, fotoğraf gönderim kayıtları, yayımlanmamış yer önerileri ve hesabınızla gönderdiğiniz iletişim formları.',
           'Kalanlar: yayımlanmış yer bilgileri ve fotoğraflar, adınız ve e-postanız olmadan. Yedek kopyalar ve yasal olarak saklanması gereken kayıtlar, saklama süreleri dolunca silinir.',
           'Hesabınızı silmeden yalnızca bazı verilerinizin (örneğin konum kayıtlı ziyaretler, yorumlar ya da fotoğraflar) silinmesini istemek için info@kitabe.org adresine hangi verileri istediğinizi yazın.',
         ],
@@ -137,6 +147,16 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Visits and Travel Diary',
+        paragraphs: [
+          'When you collect a stamp at a place, we record the place, the date and your location at that moment. The location is used to check that you were really there.',
+          'Adding notes and photos to the travel diary is optional. In the app, only you can see them; they are not shown to other users or used for advertising. If you create and send a share card, the people or apps you choose will also see what is on the card.',
+          'Diary entries are stored on our own server. Location and device details inside a photo are removed before the photo is saved.',
+          'You can delete a note or photo from the diary at any time. If you delete your account, all of them are deleted; copies in backups are deleted when the backups expire.',
+          'Please do not write other people\'s private information, or sensitive information such as health details, in the diary.',
+        ],
+      },
+      {
         title: 'Retention',
         paragraphs: [
           'Data is retained for as long as necessary for the stated purposes and as required by law.',
@@ -155,7 +175,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Account Deletion',
         paragraphs: [
           'You can permanently delete your Kitabe (KitabeApp) account in the app under Account Settings → Delete My Account, or by signing in at kitabe.org/delete-account. If you cannot sign in, email info@kitabe.org from your registered address.',
-          'Deleted: name, email, password, profile photo, favourites, visits and stamps, ratings and comments, photo submission records, unpublished place suggestions, and contact forms sent from your account.',
+          'Deleted: name, email, password, profile photo, favourites, visits and stamps, diary notes and photos, ratings and comments, photo submission records, unpublished place suggestions, and contact forms sent from your account.',
           'Kept: published place information and photos, without your name or email. Backup copies and records we must keep by law are deleted when their retention period ends.',
           'To have only some of your data deleted (for example visits with location, comments or photos) without deleting your account, email info@kitabe.org and tell us which data.',
         ],
@@ -219,6 +239,16 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Посещения и дневник путешествий',
+        paragraphs: [
+          'Когда вы получаете штамп, мы сохраняем место, дату и ваше местоположение в этот момент. Местоположение нужно, чтобы проверить, что вы действительно были там.',
+          'Добавлять в дневник заметки и фотографии необязательно. В приложении их видите только вы: они не показываются другим пользователям и не используются для рекламы. Если вы создадите карточку и отправите её, её содержимое увидят и те люди или приложения, которые вы выбрали.',
+          'Записи дневника хранятся на нашем собственном сервере. Сведения о местоположении и устройстве удаляются из фотографии до её сохранения.',
+          'Заметку или фотографию можно удалить из дневника в любое время. При удалении аккаунта удаляются все записи; копии в резервных архивах удаляются по окончании срока их хранения.',
+          'Пожалуйста, не записывайте в дневник личные данные других людей и чувствительные сведения, например о здоровье.',
+        ],
+      },
+      {
         title: 'Хранение',
         paragraphs: ['Данные хранятся в течение срока, необходимого для целей обработки.'],
       },
@@ -235,7 +265,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Удаление аккаунта',
         paragraphs: [
           'Вы можете навсегда удалить аккаунт Kitabe (KitabeApp) в настройках аккаунта в приложении или войдя на странице kitabe.org/delete-account. Если войти не удаётся, напишите на info@kitabe.org с адреса, указанного при регистрации.',
-          'Удаляются: имя, электронная почта, пароль, фото профиля, избранное, посещения и штампы, оценки и комментарии, записи об отправленных фотографиях, неопубликованные предложения мест и обращения, отправленные из аккаунта.',
+          'Удаляются: имя, электронная почта, пароль, фото профиля, избранное, посещения и штампы, заметки и фотографии дневника, оценки и комментарии, записи об отправленных фотографиях, неопубликованные предложения мест и обращения, отправленные из аккаунта.',
           'Сохраняются: опубликованные сведения о местах и фотографии, без вашего имени и почты. Резервные копии и записи, которые мы обязаны хранить по закону, удаляются по окончании срока хранения.',
           'Чтобы удалить только часть данных (например, посещения с координатами, комментарии или фотографии), не удаляя аккаунт, напишите на info@kitabe.org, какие данные нужно удалить.',
         ],
@@ -299,6 +329,16 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'الزيارات ومذكرات السفر',
+        paragraphs: [
+          'عندما تحصل على ختم في مكان ما نسجل المكان والتاريخ وموقعك في تلك اللحظة. ويُستخدم الموقع للتحقق من أنك كنت هناك فعلًا.',
+          'إضافة الملاحظات والصور إلى مذكرات السفر اختيارية. ولا يراها في التطبيق أحد سواك، فلا تُعرض على مستخدمين آخرين ولا تُستخدم للإعلانات. وإذا أنشأت بطاقة مشاركة وأرسلتها فسيرى محتواها أيضًا الأشخاص أو التطبيقات التي اخترتها.',
+          'تُحفظ المذكرات على خادمنا الخاص. وتُحذف من الصورة بيانات الموقع والجهاز قبل حفظها.',
+          'يمكنك حذف أي ملاحظة أو صورة من المذكرات في أي وقت. وإذا حذفت حسابك حُذفت كلها، أما النسخ الاحتياطية فتُحذف عند انتهاء مدة حفظها.',
+          'نرجو ألا تكتب في المذكرات معلومات خاصة بالآخرين أو معلومات حساسة مثل البيانات الصحية.',
+        ],
+      },
+      {
         title: 'الاحتفاظ بالبيانات',
         paragraphs: ['نحتفظ بالبيانات للمدة اللازمة لأغراض المعالجة.'],
       },
@@ -315,7 +355,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'حذف الحساب',
         paragraphs: [
           'يمكنك حذف حسابك في Kitabe (KitabeApp) نهائيًا من إعدادات الحساب في التطبيق، أو بتسجيل الدخول في الصفحة kitabe.org/delete-account. إذا تعذّر عليك تسجيل الدخول فراسلنا على info@kitabe.org من بريدك المسجّل.',
-          'ما يُحذف: الاسم والبريد الإلكتروني وكلمة المرور وصورة الملف الشخصي والمفضلة والزيارات والأختام والتقييمات والتعليقات وسجلات الصور المرسلة واقتراحات الأماكن غير المنشورة ونماذج الاتصال المرسلة من حسابك.',
+          'ما يُحذف: الاسم والبريد الإلكتروني وكلمة المرور وصورة الملف الشخصي والمفضلة والزيارات والأختام وملاحظات المذكرات وصورها والتقييمات والتعليقات وسجلات الصور المرسلة واقتراحات الأماكن غير المنشورة ونماذج الاتصال المرسلة من حسابك.',
           'ما يبقى: معلومات الأماكن والصور المنشورة، من دون اسمك أو بريدك. أما النسخ الاحتياطية والسجلات التي يلزمنا القانون بحفظها فتُحذف عند انتهاء مدة حفظها.',
           'لحذف بعض بياناتك فقط (مثل الزيارات المقترنة بالموقع أو التعليقات أو الصور) من دون حذف حسابك، راسلنا على info@kitabe.org واذكر البيانات المطلوبة.',
         ],
