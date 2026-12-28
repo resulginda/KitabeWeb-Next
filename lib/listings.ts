@@ -212,21 +212,39 @@ export async function mapWithConcurrency<T, R>(
   return out;
 }
 
+/** Dil başına ~7 bin satır: yanıt değişmedikçe aynı metin her sayfada yeniden çözülmesin. Satırlar ortak, değiştirilmez. */
+const parsedTaxonomy = new Map<Locale, { text: string; rows: TaxonomyCombination[] }>();
+
+/** Tek dilin liste dizini; hata fırlatır. */
+const getTaxonomyRows = cache(async (locale: Locale): Promise<TaxonomyCombination[]> => {
+  const qs = new URLSearchParams({ locale, minimal: '1' });
+  const res = await fetchApi(`${API}/api/places/seo/taxonomy-index?${qs}`, {
+    next: { tags: [ALL_LISTINGS_TAG], revalidate: 86400 },
+  });
+  if (!res.ok) {
+    throw new ApiUnavailableError(`[listings] taxonomy-index HTTP ${res.status} (${locale})`);
+  }
+  const text = await res.text();
+  const known = parsedTaxonomy.get(locale);
+  if (known?.text === text) return known.rows;
+  const batch: RawTaxonomyCombination[] = JSON.parse(text).data?.combinations ?? [];
+  const rows = batch.map(normalizeTaxonomyCombination);
+  parsedTaxonomy.set(locale, { text, rows });
+  return rows;
+});
+
+export const getLocaleTaxonomy = cache(async (locale: Locale): Promise<TaxonomyCombination[]> => {
+  try {
+    return await getTaxonomyRows(locale);
+  } catch (err) {
+    return tolerateDuringBuild(err, []);
+  }
+});
+
 export const getTaxonomyIndex = cache(async (): Promise<TaxonomyCombination[]> => {
   const all: TaxonomyCombination[] = [];
   try {
-    for (const locale of LOCALES) {
-      const qs = new URLSearchParams({ locale, minimal: '1' });
-      const res = await fetchApi(`${API}/api/places/seo/taxonomy-index?${qs}`, {
-        next: { tags: [ALL_LISTINGS_TAG], revalidate: 86400 },
-      });
-      if (!res.ok) {
-        throw new ApiUnavailableError(`[listings] taxonomy-index HTTP ${res.status} (${locale})`);
-      }
-      const json = await res.json();
-      const batch: RawTaxonomyCombination[] = json.data?.combinations ?? [];
-      all.push(...batch.map(normalizeTaxonomyCombination));
-    }
+    for (const locale of LOCALES) all.push(...(await getTaxonomyRows(locale)));
   } catch (err) {
     return tolerateDuringBuild(err, all);
   }

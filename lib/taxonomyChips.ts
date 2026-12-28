@@ -5,7 +5,7 @@ import { encodePathSegments } from './detectLocale';
 import { localizeDistrictName } from './districtNames';
 import {
   buildListingPath,
-  getTaxonomyIndex,
+  getLocaleTaxonomy,
   type Locale,
   type TaxonomyCombination,
 } from './listings';
@@ -152,7 +152,7 @@ export const getCityFilterChips = cache(async (
   citySlug: string,
   index?: TaxonomyCombination[]
 ): Promise<CityChips> => {
-  const all = index ?? (await getTaxonomyIndex());
+  const all = index ?? (await getLocaleTaxonomy(locale));
   const localeCombos = all.filter((c) => c.locale === locale);
   const categorySlugs = buildCategorySlugSet(localeCombos);
   const cityCombos = localeCombos.filter((c) => c.citySlug === citySlug);
@@ -206,7 +206,7 @@ export const getNationalThemes = cache(async (
   limit = 8,
   citiesPerTheme = 4
 ): Promise<NationalTheme[]> => {
-  const all = await getTaxonomyIndex();
+  const all = await getLocaleTaxonomy(locale);
   const localeCombos = all.filter((c) => c.locale === locale);
   const categorySlugs = buildCategorySlugSet(localeCombos);
   const categoryLabels = await getCategoryLabelMap(locale);
@@ -246,7 +246,7 @@ export const getDistrictCategoryChips = cache(async (
   citySlug: string,
   districtSlug: string
 ): Promise<FilterChip[]> => {
-  const all = await getTaxonomyIndex();
+  const all = await getLocaleTaxonomy(locale);
   const cityCombos = all.filter(
     (c) => c.locale === locale && c.citySlug === citySlug
   );
