@@ -2,28 +2,16 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { trackEvent } from '@/lib/analytics';
+import { matchesSearch, searchFold } from '@/lib/searchFold';
 
 type Kind = 0 | 1 | 2 | 3;
 type RawEntry = [Kind, string, string, string, number, string?];
-type Entry = { kind: Kind; name: string; sub: string; href: string; count: number; foldedName: string; hay: string };
+type Entry = { kind: Kind; name: string; sub: string; href: string; count: number; foldedName: string; hay: string; joined: string };
 
 type Labels = { city: string; district: string; category: string; place: string; empty: string; loading: string };
 
 const KIND_WEIGHT: Record<Kind, number> = { 0: 400, 1: 250, 2: 200, 3: 100 };
 const MAX_RESULTS = 8;
-
-function fold(value: string): string {
-  return value
-    .toLocaleLowerCase('tr')
-    .replace(/ı/g, 'i')
-    .replace(/ğ/g, 'g')
-    .replace(/ü/g, 'u')
-    .replace(/ş/g, 's')
-    .replace(/ö/g, 'o')
-    .replace(/ç/g, 'c')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-}
 
 const indexCache = new Map<string, Promise<Entry[]>>();
 
@@ -34,8 +22,12 @@ function loadIndex(locale: string): Promise<Entry[]> {
       .then((res) => (res.ok ? res.json() : []))
       .then((rows: RawEntry[]) =>
         rows.map(([kind, name, sub, href, count, alt]) => {
-          const foldedName = fold(name);
-          return { kind, name, sub, href, count, foldedName, hay: `${foldedName} ${fold(sub)} ${alt ? fold(alt) : ''}` };
+          const foldedName = searchFold(name);
+          return {
+            kind, name, sub, href, count, foldedName,
+            hay: `${foldedName} ${searchFold(sub)} ${searchFold(alt ?? '')}`,
+            joined: `${foldedName}|${searchFold(alt ?? '')}`.replace(/ /g, ''),
+          };
         })
       )
       .catch(() => {
@@ -48,11 +40,12 @@ function loadIndex(locale: string): Promise<Entry[]> {
 }
 
 function search(entries: Entry[], query: string): Entry[] {
-  const tokens = fold(query).split(/\s+/).filter(Boolean);
-  if (tokens.length === 0) return [];
+  const folded = searchFold(query);
+  if (!folded) return [];
+  const tokens = folded.split(' ');
   const scored: { entry: Entry; score: number }[] = [];
   for (const entry of entries) {
-    if (!tokens.every((t) => entry.hay.includes(t))) continue;
+    if (!matchesSearch(entry.hay, entry.joined, folded)) continue;
     let score = KIND_WEIGHT[entry.kind] + Math.min(entry.count, 99);
     if (tokens.includes(entry.foldedName)) score += 500;
     else if (entry.foldedName.startsWith(tokens[0])) score += 300;

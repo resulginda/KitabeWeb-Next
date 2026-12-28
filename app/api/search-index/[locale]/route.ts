@@ -31,6 +31,19 @@ const CITY_ALIASES: Record<string, string> = {
   nevsehir: 'Kapadokya Cappadocia Каппадокия كابادوكيا',
 };
 
+/** Yerin kayıttaki adında geçmeyen ama herkesin aradığı adlar (yer kimliğine göre) */
+const PLACE_ALIASES: Record<string, string> = {
+  eoGmvy0inGkkPddv8y7Y: 'Mavi Cami, Blue Mosque, Голубая мечеть, الجامع الأزرق, المسجد الأزرق',
+  TA943mvxhiaDWaVYmneX: 'Kariye Müzesi, Chora Church, Церковь Хора, كنيسة خورا',
+  fXMrfb6cBuJYCrKwWJYy: 'Atatürk Mausoleum, Мавзолей Ататюрка, ضريح أتاتورك',
+  _5me6xqZsyxKood2kHuM: 'Pamukkale Travertenleri, Cotton Castle, Travertines, Травертины, باموق قلعة',
+  QwwZhZOToP7dhUvLVIpO: 'Celsus Kütüphanesi, Library of Celsus, Библиотека Цельса, مكتبة سيلسوس',
+  GFmsCgNPLi15KiiT9Ii6: 'Truva',
+  W0MS0rpQIcFXTufTZ3UM: 'كوبيكلي تبه, غوبكلي تبه',
+  dUJuY0RbdMKImg3TFcZh: 'قصر توب كابي',
+  flRlMklXqdfSafI10gYh: 'قصر دولما بهجة',
+};
+
 /**
  * Şehirler TR hub'larından gezilir: TR dışı dillerde slug'lar tutarsız (ayd-n, Kiril kopyalar).
  * Yerler TR listesinden okunur; yanıt her dilin ad ve slug'ını taşır.
@@ -85,7 +98,8 @@ async function buildIndex(locale: Locale): Promise<SearchEntry[]> {
       const district = pickListingText(place.district, locale);
       const trName = locale === 'tr' ? '' : pickListingText(place.name, 'tr');
       const entry: SearchEntry = [3, name, district ? `${district}, ${city}` : city, encodePathSegments(href), 0];
-      if (trName && trName !== name) entry.push(trName);
+      const alt = [trName !== name ? trName : '', PLACE_ALIASES[place.id]].filter(Boolean).join(', ');
+      if (alt) entry.push(alt);
       entries.push(entry);
     }
   }
