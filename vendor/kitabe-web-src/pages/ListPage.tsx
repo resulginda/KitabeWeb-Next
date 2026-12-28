@@ -6,6 +6,7 @@ import { useFavorites } from '../contexts/FavoritesContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { getPlaceListImageUri, resolveListImageFallbackUri } from '../utils/imageUtils';
 import { openPlaceDetail } from '../utils/placeDetailUrl';
+import { searchPlaces } from '../utils/placeSearch';
 import { useCategories } from '../contexts/CategoriesContext';
 import { getLocalizedText } from '../utils/multilang';
 import { getCategoryLabel } from '../utils/categoryLabel';
@@ -126,17 +127,7 @@ const ListPage = () => {
     let filtered = places;
 
     if (filtre.searchQuery) {
-      const query = filtre.searchQuery.toLowerCase();
-      filtered = filtered.filter((place) => {
-        const name = typeof place.name === 'string' ? place.name : place.name.tr || '';
-        const city = typeof place.city === 'string' ? place.city : place.city.tr || '';
-        const desc = typeof place.description === 'string' ? place.description : place.description.tr || '';
-        return (
-          name.toLowerCase().includes(query) ||
-          city.toLowerCase().includes(query) ||
-          desc.toLowerCase().includes(query)
-        );
-      });
+      filtered = searchPlaces(filtered, filtre.searchQuery);
     }
 
     if (filtre.selectedCity) {

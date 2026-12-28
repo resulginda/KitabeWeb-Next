@@ -7,6 +7,7 @@ import { useCategories } from '../contexts/CategoriesContext';
 import { getPlaceImageUri } from '../utils/imageUtils';
 import { placeMatchesCategoryFilter } from '../utils/categoryUtils';
 import { openPlaceDetail } from '../utils/placeDetailUrl';
+import { placeMatchesSearch } from '../utils/placeSearch';
 import { PageShell, PageEmpty } from '../components/PageShell';
 import type { CategoryOption } from '../contexts/CategoriesContext';
 
@@ -52,16 +53,10 @@ const FavoritesPage = () => {
 
   const filteredFavorites = useMemo(() => {
     return favorites.filter((place) => {
-      const name = typeof place.name === 'string' ? place.name : getLocalizedText(place.name, currentLanguage);
       const city = typeof place.city === 'string' ? place.city : getLocalizedText(place.city, currentLanguage);
       const district =
         typeof place.district === 'string' ? place.district : getLocalizedText(place.district, currentLanguage);
-      if (
-        search &&
-        !name.toLowerCase().includes(search.toLowerCase()) &&
-        !city.toLowerCase().includes(search.toLowerCase())
-      )
-        return false;
+      if (search && !placeMatchesSearch(place, search)) return false;
       if (selectedCity && city !== selectedCity) return false;
       if (selectedDistrict && district !== selectedDistrict) return false;
       if (selectedCategories.length > 0 && !placeMatchesCategoryFilter(place.category, selectedCategories))
