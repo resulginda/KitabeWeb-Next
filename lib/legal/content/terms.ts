@@ -43,6 +43,15 @@ export const TERMS_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Kitabe Plus Üyeliği',
+        paragraphs: [
+          'Kitabe Plus isteğe bağlı, ücretli bir üyeliktir. Aylık veya yıllık alınabilir; reklamları kaldırır ve şehir paketlerini açar.',
+          'Ödeme App Store veya Google Play hesabınızdan alınır. Geçerli fiyat satın almadan önce ekranda gösterilir.',
+          'Üyelik, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir. İptal, mağaza hesabınızdaki abonelikler sayfasından yapılır; ödenen dönemin sonuna kadar Plus açık kalır.',
+          'İade istekleri, ödemeyi alan mağazaya kendi kurallarına göre yapılır.',
+        ],
+      },
+      {
         title: 'Değişiklikler',
         paragraphs: [
           'Bu koşullar güncellenebilir. Güncel metin her zaman bu sayfada yayınlanır. Son güncelleme: 2026.',
@@ -93,6 +102,15 @@ export const TERMS_CONTENT: LegalContentMap = {
         title: 'Limitation of Liability',
         paragraphs: [
           'Kitabe does not guarantee accuracy of third-party data or uninterrupted service. Liability is limited to the extent permitted by law.',
+        ],
+      },
+      {
+        title: 'Kitabe Plus Subscription',
+        paragraphs: [
+          'Kitabe Plus is an optional paid subscription, available monthly or yearly. It removes ads and unlocks city packs.',
+          'Payment is charged to your App Store or Google Play account. The current price is shown before you buy.',
+          'The subscription renews automatically unless it is cancelled at least 24 hours before the end of the period. You can cancel on the subscriptions page of your store account; Plus stays active until the end of the period you paid for.',
+          'Refund requests are made to the store that took the payment, under its own rules.',
         ],
       },
       {
@@ -147,6 +165,15 @@ export const TERMS_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Подписка Kitabe Plus',
+        paragraphs: [
+          'Kitabe Plus — необязательная платная подписка на месяц или на год. Она убирает рекламу и открывает пакеты городов.',
+          'Оплата списывается с вашего аккаунта App Store или Google Play. Действующая цена показывается до покупки.',
+          'Подписка продлевается автоматически, если не отменить её минимум за 24 часа до конца периода. Отменить её можно на странице подписок в аккаунте магазина; Plus работает до конца оплаченного периода.',
+          'Запрос на возврат средств подаётся в магазин, который принял оплату, по его правилам.',
+        ],
+      },
+      {
         title: 'Изменения',
         paragraphs: ['Условия могут обновляться. Актуальная версия на этой странице. Обновлено: 2026.'],
       },
@@ -195,6 +222,15 @@ export const TERMS_CONTENT: LegalContentMap = {
         title: 'حدود المسؤولية',
         paragraphs: [
           'لا نضمن دقة بيانات الطرف الثالث أو الخدمة دون انقطاع ضمن ما يسمح به القانون.',
+        ],
+      },
+      {
+        title: 'اشتراك Kitabe Plus',
+        paragraphs: [
+          'Kitabe Plus اشتراك مدفوع اختياري، شهري أو سنوي. يزيل الإعلانات ويفتح حزم المدن.',
+          'يُخصم المبلغ من حسابك في App Store أو Google Play. يظهر السعر الحالي قبل الشراء.',
+          'يتجدد الاشتراك تلقائيًا ما لم تُلغِه قبل نهاية الفترة بـ 24 ساعة على الأقل. يمكنك الإلغاء من صفحة الاشتراكات في حسابك في المتجر، ويبقى Plus مفعّلًا حتى نهاية الفترة المدفوعة.',
+          'تُقدَّم طلبات استرداد المبلغ إلى المتجر الذي استلم الدفع وفق قواعده.',
         ],
       },
       {
