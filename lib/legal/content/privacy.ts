@@ -64,6 +64,13 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Hesap Hareketleri',
+        paragraphs: [
+          'Oturum açıkken girdiğiniz sayfalar ve yerler, rota, favori, ziyaret ve paylaşım işlemleri, giriş ve şifre değişikliği zamanları, son giriş zamanı, mağazadan alınan Plus üyeliğinin türü.',
+          'Hesap hareketleri 90 gün sonra silinir. Bu kayıtları yalnızca Kitabe yöneticisi; destek vermek, kötüye kullanımı önlemek ve uygulamayı geliştirmek için görür. Şifreniz, günlük notlarınız ve konumunuz bu kayıtlara yazılmaz.',
+        ],
+      },
+      {
         title: 'Veri Saklama',
         paragraphs: [
           'Kişisel verileriniz, işleme amacının gerektirdiği süre boyunca ve yasal saklama sürelerine uygun olarak muhafaza edilir.',
@@ -83,7 +90,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Hesap Silme',
         paragraphs: [
           'Kitabe (KitabeApp) hesabınızı uygulama içinden Hesap Ayarları → Hesabımı Sil ile ya da kitabe.org/delete-account adresinde giriş yaparak kalıcı olarak silebilirsiniz. Giriş yapamıyorsanız kayıtlı e-posta adresinizden info@kitabe.org adresine yazın.',
-          'Silinenler: ad, e-posta, şifre, profil fotoğrafı, favoriler, ziyaretler ve damgalar, günlük notları ve fotoğrafları, puan ve yorumlar, fotoğraf gönderim kayıtları, yayımlanmamış yer önerileri ve hesabınızla gönderdiğiniz iletişim formları.',
+          'Silinenler: ad, e-posta, şifre, profil fotoğrafı, favoriler, ziyaretler ve damgalar, hesap hareketleri, günlük notları ve fotoğrafları, puan ve yorumlar, fotoğraf gönderim kayıtları, yayımlanmamış yer önerileri ve hesabınızla gönderdiğiniz iletişim formları.',
           'Kalanlar: yayımlanmış yer bilgileri ve fotoğraflar, adınız ve e-postanız olmadan. Yedek kopyalar ve yasal olarak saklanması gereken kayıtlar, saklama süreleri dolunca silinir.',
           'Hesabınızı silmeden yalnızca bazı verilerinizin (örneğin konum kayıtlı ziyaretler, yorumlar ya da fotoğraflar) silinmesini istemek için info@kitabe.org adresine hangi verileri istediğinizi yazın.',
         ],
@@ -157,6 +164,13 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Account Activity',
+        paragraphs: [
+          'While signed in, the pages and places you open, route, favourite, visit and sharing actions, times of sign-in and password changes, last seen time, and the type of Plus membership bought in the store.',
+          'Account activity is deleted after 90 days. Only the Kitabe administrator can see it, to provide support, prevent misuse and improve the app. Your password, diary notes and location are not written to these records.',
+        ],
+      },
+      {
         title: 'Retention',
         paragraphs: [
           'Data is retained for as long as necessary for the stated purposes and as required by law.',
@@ -175,7 +189,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Account Deletion',
         paragraphs: [
           'You can permanently delete your Kitabe (KitabeApp) account in the app under Account Settings → Delete My Account, or by signing in at kitabe.org/delete-account. If you cannot sign in, email info@kitabe.org from your registered address.',
-          'Deleted: name, email, password, profile photo, favourites, visits and stamps, diary notes and photos, ratings and comments, photo submission records, unpublished place suggestions, and contact forms sent from your account.',
+          'Deleted: name, email, password, profile photo, favourites, visits and stamps, account activity, diary notes and photos, ratings and comments, photo submission records, unpublished place suggestions, and contact forms sent from your account.',
           'Kept: published place information and photos, without your name or email. Backup copies and records we must keep by law are deleted when their retention period ends.',
           'To have only some of your data deleted (for example visits with location, comments or photos) without deleting your account, email info@kitabe.org and tell us which data.',
         ],
@@ -249,6 +263,13 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Действия в аккаунте',
+        paragraphs: [
+          'Открытые страницы и места при выполненном входе, действия с маршрутом, избранным, посещениями и отправкой, время входа и смены пароля, время последнего входа, вид подписки Plus, купленной в магазине.',
+          'Записи о действиях в аккаунте удаляются через 90 дней. Их видит только администратор Kitabe: для поддержки, предотвращения злоупотреблений и улучшения приложения. Пароль, заметки дневника и местоположение в эти записи не попадают.',
+        ],
+      },
+      {
         title: 'Хранение',
         paragraphs: ['Данные хранятся в течение срока, необходимого для целей обработки.'],
       },
@@ -265,7 +286,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Удаление аккаунта',
         paragraphs: [
           'Вы можете навсегда удалить аккаунт Kitabe (KitabeApp) в настройках аккаунта в приложении или войдя на странице kitabe.org/delete-account. Если войти не удаётся, напишите на info@kitabe.org с адреса, указанного при регистрации.',
-          'Удаляются: имя, электронная почта, пароль, фото профиля, избранное, посещения и штампы, заметки и фотографии дневника, оценки и комментарии, записи об отправленных фотографиях, неопубликованные предложения мест и обращения, отправленные из аккаунта.',
+          'Удаляются: имя, электронная почта, пароль, фото профиля, избранное, посещения и штампы, действия в аккаунте, заметки и фотографии дневника, оценки и комментарии, записи об отправленных фотографиях, неопубликованные предложения мест и обращения, отправленные из аккаунта.',
           'Сохраняются: опубликованные сведения о местах и фотографии, без вашего имени и почты. Резервные копии и записи, которые мы обязаны хранить по закону, удаляются по окончании срока хранения.',
           'Чтобы удалить только часть данных (например, посещения с координатами, комментарии или фотографии), не удаляя аккаунт, напишите на info@kitabe.org, какие данные нужно удалить.',
         ],
@@ -339,6 +360,13 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'نشاط الحساب',
+        paragraphs: [
+          'الصفحات والأماكن التي تفتحها وأنت مسجّل الدخول، وعمليات المسار والمفضلة والزيارات والمشاركة، وأوقات الدخول وتغيير كلمة المرور، ووقت آخر دخول، ونوع عضوية Plus المشتراة من المتجر.',
+          'يُحذف نشاط الحساب بعد 90 يومًا. لا يطّلع عليه إلا مسؤول Kitabe لتقديم الدعم ومنع إساءة الاستخدام وتحسين التطبيق. لا تُكتب كلمة المرور ولا ملاحظات اليوميات ولا موقعك في هذه السجلات.',
+        ],
+      },
+      {
         title: 'الاحتفاظ بالبيانات',
         paragraphs: ['نحتفظ بالبيانات للمدة اللازمة لأغراض المعالجة.'],
       },
@@ -355,7 +383,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'حذف الحساب',
         paragraphs: [
           'يمكنك حذف حسابك في Kitabe (KitabeApp) نهائيًا من إعدادات الحساب في التطبيق، أو بتسجيل الدخول في الصفحة kitabe.org/delete-account. إذا تعذّر عليك تسجيل الدخول فراسلنا على info@kitabe.org من بريدك المسجّل.',
-          'ما يُحذف: الاسم والبريد الإلكتروني وكلمة المرور وصورة الملف الشخصي والمفضلة والزيارات والأختام وملاحظات المذكرات وصورها والتقييمات والتعليقات وسجلات الصور المرسلة واقتراحات الأماكن غير المنشورة ونماذج الاتصال المرسلة من حسابك.',
+          'ما يُحذف: الاسم والبريد الإلكتروني وكلمة المرور وصورة الملف الشخصي والمفضلة والزيارات والأختام ونشاط الحساب وملاحظات المذكرات وصورها والتقييمات والتعليقات وسجلات الصور المرسلة واقتراحات الأماكن غير المنشورة ونماذج الاتصال المرسلة من حسابك.',
           'ما يبقى: معلومات الأماكن والصور المنشورة، من دون اسمك أو بريدك. أما النسخ الاحتياطية والسجلات التي يلزمنا القانون بحفظها فتُحذف عند انتهاء مدة حفظها.',
           'لحذف بعض بياناتك فقط (مثل الزيارات المقترنة بالموقع أو التعليقات أو الصور) من دون حذف حسابك، راسلنا على info@kitabe.org واذكر البيانات المطلوبة.',
         ],
