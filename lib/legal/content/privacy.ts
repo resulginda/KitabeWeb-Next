@@ -65,6 +65,15 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Gezi Planlayıcı ve Yol Tarifi',
+        paragraphs: [
+          'Yapay zekâ ile gezi planı istediğinizde seçtiğiniz şehir, gün sayısı, kiminle gezdiğiniz, sevdiğiniz türler, yazdığınız not ve mevcut planınız, planı hazırlaması için OpenRouter üzerinden bir yapay zekâ modeline (Anthropic Claude) gönderilir. Adınız, e-postanız, hesap numaranız ve konumunuz gönderilmez. Bu hizmetlerin sunucuları yurt dışında olabilir; verileri toplamayan sağlayıcıların kullanılmasını şart koşarız.',
+          'Nota adınız, telefonunuz ya da sağlık bilginiz gibi kişisel bilgiler yazmayın. Planı ve notunuzu hesabınızda saklarız; planı istediğiniz zaman silebilirsiniz. Hesabınızı silerseniz planlarınız da silinir; yalnızca isteğin zamanı, maliyeti ve hesap numarası, içeriği olmadan kalır.',
+          'Yol tarifi başlattığınızda başlangıç konumunuz ve duraklar, rotayı hesaplamak için kendi sunucumuza gönderilir ve orada saklanmaz. İnternetten açılan harita görüntüleri OpenFreeMap\'ten yüklenir; bu hizmet IP adresinizi ve baktığınız bölgeyi görebilir.',
+          'Telefona indirdiğiniz rotalar ve haritalar yalnızca telefonunuzda durur.',
+        ],
+      },
+      {
         title: 'Hesap Hareketleri',
         paragraphs: [
           'Oturum açıkken girdiğiniz sayfalar ve yerler, rota, favori, ziyaret ve paylaşım işlemleri, giriş ve şifre değişikliği zamanları, son giriş zamanı, mağazadan alınan Plus üyeliğinin türü.',
@@ -163,6 +172,15 @@ export const PRIVACY_CONTENT: LegalContentMap = {
           'Diary entries are stored on our own server, and backup copies are kept in Cloudflare storage for up to 14 days. Location and device details inside a photo are removed before the photo is saved.',
           'You can delete a note or photo from the diary at any time. If you delete your account, all of them are deleted; copies in backups are deleted when the backups expire.',
           'Please do not write other people\'s private information, or sensitive information such as health details, in the diary.',
+        ],
+      },
+      {
+        title: 'Trip Planner and Directions',
+        paragraphs: [
+          'When you ask for an AI trip plan, the city, number of days, who you travel with, the kinds of places you like, your note and your current plan are sent through OpenRouter to an AI model (Anthropic Claude) to prepare the plan. Your name, email, account number and location are not sent. The servers of these services may be outside your country; we require providers that do not collect the data.',
+          'Please do not write personal details such as your name, phone number or health information in the note. We keep the plan and your note in your account, and you can delete a plan at any time. If you delete your account, your plans are deleted too; only the time and cost of each request and the account number remain, without its content.',
+          'When you start directions, your starting location and stops are sent to our own server to calculate the route and are not stored there. Online map images are loaded from OpenFreeMap, which may see your IP address and the area you are viewing.',
+          'Routes and maps you download stay only on your phone.',
         ],
       },
       {
@@ -266,6 +284,15 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         ],
       },
       {
+        title: 'Планировщик поездок и маршруты',
+        paragraphs: [
+          'Когда вы просите составить план поездки с помощью ИИ, выбранный город, число дней, состав компании, любимые виды мест, ваша заметка и текущий план передаются через OpenRouter модели ИИ (Anthropic Claude), которая готовит план. Ваше имя, электронная почта, номер аккаунта и местоположение не передаются. Серверы этих сервисов могут находиться за пределами вашей страны; мы требуем использовать поставщиков, которые не собирают эти данные.',
+          'Не указывайте в заметке личные сведения, например имя, телефон или данные о здоровье. План и заметка хранятся в вашем аккаунте, план можно удалить в любой момент. При удалении аккаунта удаляются и планы; остаются только время и стоимость запроса и номер аккаунта, без содержания.',
+          'Когда вы запускаете навигацию, начальная точка и остановки передаются на наш собственный сервер для расчёта маршрута и там не сохраняются. Изображения онлайн-карты загружаются из OpenFreeMap; этот сервис может видеть ваш IP-адрес и просматриваемую область.',
+          'Скачанные маршруты и карты хранятся только в вашем телефоне.',
+        ],
+      },
+      {
         title: 'Действия в аккаунте',
         paragraphs: [
           'Открытые страницы и места при выполненном входе, действия с маршрутом, избранным, посещениями и отправкой, время входа и смены пароля, время последнего входа, вид подписки Plus, купленной в магазине.',
@@ -361,6 +388,15 @@ export const PRIVACY_CONTENT: LegalContentMap = {
           'تُحفظ المذكرات على خادمنا الخاص، وتُحفظ نسخها الاحتياطية في خدمة تخزين Cloudflare لمدة لا تتجاوز 14 يومًا. وتُحذف من الصورة بيانات الموقع والجهاز قبل حفظها.',
           'يمكنك حذف أي ملاحظة أو صورة من المذكرات في أي وقت. وإذا حذفت حسابك حُذفت كلها، أما النسخ الاحتياطية فتُحذف عند انتهاء مدة حفظها.',
           'نرجو ألا تكتب في المذكرات معلومات خاصة بالآخرين أو معلومات حساسة مثل البيانات الصحية.',
+        ],
+      },
+      {
+        title: 'مخطط الرحلات والاتجاهات',
+        paragraphs: [
+          'عندما تطلب خطة رحلة بالذكاء الاصطناعي، تُرسل المدينة وعدد الأيام ومن يرافقك وأنواع الأماكن التي تحبها وملاحظتك وخطتك الحالية عبر OpenRouter إلى نموذج ذكاء اصطناعي (Anthropic Claude) لإعداد الخطة. لا يُرسل اسمك ولا بريدك الإلكتروني ولا رقم حسابك ولا موقعك. قد تكون خوادم هذه الخدمات خارج بلدك، ونشترط استخدام مزودين لا يجمعون هذه البيانات.',
+          'يُرجى عدم كتابة معلومات شخصية في الملاحظة مثل اسمك أو رقم هاتفك أو معلوماتك الصحية. نحفظ الخطة وملاحظتك في حسابك، ويمكنك حذف الخطة في أي وقت. إذا حذفت حسابك تُحذف خططك أيضًا، ولا يبقى سوى وقت الطلب وتكلفته ورقم الحساب من دون المحتوى.',
+          'عند بدء الاتجاهات، يُرسل موقع انطلاقك ومحطاتك إلى خادمنا الخاص لحساب المسار، ولا تُحفظ هناك. تُحمّل صور الخريطة عبر الإنترنت من OpenFreeMap، وقد ترى هذه الخدمة عنوان IP الخاص بك والمنطقة التي تعرضها.',
+          'تبقى المسارات والخرائط التي تنزّلها على هاتفك فقط.',
         ],
       },
       {
