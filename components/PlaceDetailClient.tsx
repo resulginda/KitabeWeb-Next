@@ -59,6 +59,7 @@ function mapToClientPlace(apiPlace: Record<string, unknown>, locale: Language): 
     googlePhotos: Array.isArray(apiPlace.googlePhotos)
       ? (apiPlace.googlePhotos as Place['googlePhotos'])
       : undefined,
+    photoCredits: Array.isArray(apiPlace.photoCredits) ? (apiPlace.photoCredits as Place['photoCredits']) : undefined,
     listGalleryThumbs: Array.isArray(apiPlace.listGalleryThumbs)
       ? (apiPlace.listGalleryThumbs as string[])
       : undefined,

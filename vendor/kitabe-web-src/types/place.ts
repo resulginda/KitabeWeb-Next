@@ -29,6 +29,9 @@ export type GooglePlacePhoto = {
   photo_reference?: string;
 };
 
+/** CC BY / BY-SA fotoğrafın eser sahibi; url yerin fotoğraf adresidir */
+export type PhotoCredit = { url: string; author: string; license?: string; source?: string };
+
 export type Place = {
   id: string;
   name: string | MultilingualText;
@@ -47,6 +50,7 @@ export type Place = {
   photos?: string[];
   googlePlaceId?: string | null;
   googlePhotos?: GooglePlacePhoto[];
+  photoCredits?: PhotoCredit[];
   /** Google Place Details ile koordinat senkronu yapıldıysa ISO tarih */
   googleCoordsSyncedAt?: string | null;
   listGalleryThumbs?: string[];

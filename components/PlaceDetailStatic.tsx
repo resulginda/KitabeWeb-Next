@@ -4,6 +4,7 @@ import { DETAIL_LABELS } from '@/lib/detailLabels';
 import { PhotoGalleryClient } from '@/components/PhotoGalleryClient';
 import { AdSlot } from '@/components/AdSlot';
 import { isGooglePhotoUrl } from '@kitabe/utils/imageUtils';
+import { PhotoCredits } from '@kitabe/components/PhotoCredits';
 
 /** SSR — DetailPage ile aynı kb-detail-layout (flash önleme) */
 export function PlaceDetailStatic({ place, locale }: { place: SeoPlace; locale: Locale }) {
@@ -87,6 +88,7 @@ export function PlaceDetailStatic({ place, locale }: { place: SeoPlace; locale: 
               ) : null}
             </div>
           ) : null}
+          <PhotoCredits credits={place.photoCredits} photos={photos} locale={locale} />
 
           {description && (
             <div className="kb-detail-section">

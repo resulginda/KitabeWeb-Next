@@ -17,6 +17,7 @@ import { getPlaceDetailAbsoluteUrl, getPlaceDetailUrl } from '../utils/placeDeta
 import MapView from '../components/MapView';
 import StarRating from '../components/StarRating';
 import { PhotoLightbox } from '../components/PhotoLightbox';
+import { PhotoCredits } from '../components/PhotoCredits';
 import { notifyAdminsAndEditorsAboutNewPhoto } from '../services/notificationService';
 import type { Place } from '../types/place';
 import './DetailPage.css';
@@ -593,6 +594,11 @@ const DetailPage = ({
                 ) : null}
               </div>
             ) : null}
+            <PhotoCredits
+              credits={place.photoCredits}
+              photos={heroImageUrl ? [heroImageUrl, ...galleryPhotos] : galleryPhotos}
+              locale={currentLanguage}
+            />
 
             <a href="/app" className="kb-detail-app-promo kb-detail-app-promo-mobile">
               <span className="kb-detail-app-promo-icon" aria-hidden>

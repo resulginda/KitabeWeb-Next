@@ -41,6 +41,7 @@ export type SeoPlace = {
   thumbnailUrl?: string;
   photos?: unknown[];
   googlePhotos?: { url?: string; thumbUrl?: string; photo_reference?: string }[];
+  photoCredits?: { url: string; author: string; license?: string; source?: string }[];
   listGalleryThumbs?: string[];
   slug: Record<string, string>;
   metaTitle?: MultilingualText;
