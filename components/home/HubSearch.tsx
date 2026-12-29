@@ -12,6 +12,25 @@ type Labels = { city: string; district: string; category: string; place: string;
 
 const KIND_WEIGHT: Record<Kind, number> = { 0: 400, 1: 250, 2: 200, 3: 100 };
 const MAX_RESULTS = 8;
+const API = process.env.NEXT_PUBLIC_API_URL ?? 'https://api.kitabe.org';
+/** Yazmaya bu kadar ara verilince arama bitmiş sayılır */
+const MISS_DELAY_MS = 1500;
+
+const reportedMisses = new Set<string>();
+
+/** Sonuç vermeyen aramayı yönetici ekranına bildirir; kimin aradığı gönderilmez. */
+function reportMiss(query: string, locale: string) {
+  const text = query.trim().slice(0, 60);
+  const key = text.toLocaleLowerCase();
+  if (text.length < 3 || reportedMisses.has(key)) return;
+  reportedMisses.add(key);
+  fetch(`${API}/api/analytics/search-miss`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: text, lang: locale, source: 'web' }),
+    keepalive: true,
+  }).catch(() => {});
+}
 
 const indexCache = new Map<string, Promise<Entry[]>>();
 
@@ -82,6 +101,12 @@ export function HubSearch({
   const results = useMemo(() => (entries ? search(entries, query) : []), [entries, query]);
 
   useEffect(() => setActive(-1), [query]);
+  useEffect(() => {
+    // Liste yüklenemediyse (boş) arama eksik yer göstermez
+    if (!entries?.length || results.length > 0) return;
+    const timer = setTimeout(() => reportMiss(query, locale), MISS_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [entries, results, query, locale]);
   useEffect(() => () => {
     if (blurTimer.current) clearTimeout(blurTimer.current);
   }, []);

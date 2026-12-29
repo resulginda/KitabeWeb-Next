@@ -77,6 +77,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Hesap Hareketleri',
         paragraphs: [
           'Oturum açıkken girdiğiniz sayfalar ve yerler, rota, favori, ziyaret ve paylaşım işlemleri, giriş ve şifre değişikliği zamanları, son giriş zamanı, mağazadan alınan Plus üyeliğinin türü.',
+          'Sonuç vermeyen aramaların metni, hangi yerlerin eksik olduğunu görmek için kaydedilir. Uygulama beklenmedik bir hatayla kapanırsa hatanın metni, açık olan ekran, telefon modeli ve sürüm bilgisi bize gönderilir. Bu iki kayda adınız, e-postanız veya hesap numaranız yazılmaz; ikisi de 90 gün sonra silinir.',
           'Hesap hareketleri 90 gün sonra silinir. Bu kayıtları yalnızca Kitabe yöneticisi; destek vermek, kötüye kullanımı önlemek ve uygulamayı geliştirmek için görür. Şifreniz, günlük notlarınız ve konumunuz bu kayıtlara yazılmaz.',
         ],
       },
@@ -187,6 +188,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Account Activity',
         paragraphs: [
           'While signed in, the pages and places you open, route, favourite, visit and sharing actions, times of sign-in and password changes, last seen time, and the type of Plus membership bought in the store.',
+          'The text of searches that return no result is recorded so we can see which places are missing. If the app closes because of an unexpected error, the error text, the open screen, the phone model and version details are sent to us. Your name, email and account number are not written to either record; both are deleted after 90 days.',
           'Account activity is deleted after 90 days. Only the Kitabe administrator can see it, to provide support, prevent misuse and improve the app. Your password, diary notes and location are not written to these records.',
         ],
       },
@@ -296,6 +298,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Действия в аккаунте',
         paragraphs: [
           'Открытые страницы и места при выполненном входе, действия с маршрутом, избранным, посещениями и отправкой, время входа и смены пароля, время последнего входа, вид подписки Plus, купленной в магазине.',
+          'Текст поисковых запросов без результатов сохраняется, чтобы мы видели, каких мест не хватает. Если приложение закрывается из-за непредвиденной ошибки, нам отправляются текст ошибки, открытый экран, модель телефона и сведения о версии. Имя, электронная почта и номер аккаунта в эти записи не попадают; обе удаляются через 90 дней.',
           'Записи о действиях в аккаунте удаляются через 90 дней. Их видит только администратор Kitabe: для поддержки, предотвращения злоупотреблений и улучшения приложения. Пароль, заметки дневника и местоположение в эти записи не попадают.',
         ],
       },
@@ -403,6 +406,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'نشاط الحساب',
         paragraphs: [
           'الصفحات والأماكن التي تفتحها وأنت مسجّل الدخول، وعمليات المسار والمفضلة والزيارات والمشاركة، وأوقات الدخول وتغيير كلمة المرور، ووقت آخر دخول، ونوع عضوية Plus المشتراة من المتجر.',
+          'يُحفظ نص عمليات البحث التي لا تعطي نتائج لنعرف الأماكن الناقصة. وإذا أُغلق التطبيق بسبب خطأ غير متوقع، يُرسل إلينا نص الخطأ والشاشة المفتوحة وطراز الهاتف ومعلومات الإصدار. لا يُكتب اسمك ولا بريدك الإلكتروني ولا رقم حسابك في هذين السجلين، ويُحذف كلاهما بعد 90 يومًا.',
           'يُحذف نشاط الحساب بعد 90 يومًا. لا يطّلع عليه إلا مسؤول Kitabe لتقديم الدعم ومنع إساءة الاستخدام وتحسين التطبيق. لا تُكتب كلمة المرور ولا ملاحظات اليوميات ولا موقعك في هذه السجلات.',
         ],
       },

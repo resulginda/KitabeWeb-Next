@@ -39,8 +39,6 @@ import EditorPanelPage from './pages/EditorPanelPage';
 import AdminPanelPage from './pages/AdminPanelPage';
 import AdminPushBroadcastPage from './pages/AdminPushBroadcastPage';
 import AdminPushLogsPage from './pages/AdminPushLogsPage';
-import AdminFacebookSharePage from './pages/AdminFacebookSharePage';
-import AdminSocialVideoSharePage from './pages/AdminSocialVideoSharePage';
 import AdminVideosPage from './pages/AdminVideosPage';
 import AdminContactFormsPage from './pages/AdminContactFormsPage';
 import AdminResetMailsPage from './pages/AdminResetMailsPage';
@@ -96,15 +94,6 @@ function AppContent() {
           <Route path="/admin-hub" element={<AdminHubPage />} />
           <Route path="/admin-push" element={<AdminPushBroadcastPage />} />
           <Route path="/admin-push-logs" element={<AdminPushLogsPage />} />
-          <Route path="/admin-facebook-share" element={<AdminFacebookSharePage />} />
-          <Route
-            path="/admin-instagram-share"
-            element={<AdminSocialVideoSharePage platform="instagram" />}
-          />
-          <Route
-            path="/admin-youtube-share"
-            element={<AdminSocialVideoSharePage platform="youtube" />}
-          />
           <Route path="/admin-videos" element={<AdminVideosPage />} />
           <Route path="/admin-contact-forms" element={<AdminContactFormsPage />} />
           <Route path="/admin-reset-mails" element={<AdminResetMailsPage />} />
