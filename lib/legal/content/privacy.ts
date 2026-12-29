@@ -68,7 +68,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Gezi Planlayıcı ve Yol Tarifi',
         paragraphs: [
           'Yapay zekâ ile gezi planı istediğinizde seçtiğiniz şehir, gün sayısı, kiminle gezdiğiniz, sevdiğiniz türler, yazdığınız not ve mevcut planınız, planı hazırlaması için OpenRouter üzerinden bir yapay zekâ modeline (Anthropic Claude) gönderilir. Adınız, e-postanız, hesap numaranız ve konumunuz gönderilmez. Bu hizmetlerin sunucuları yurt dışında olabilir; verileri toplamayan sağlayıcıların kullanılmasını şart koşarız.',
-          'Nota adınız, telefonunuz ya da sağlık bilginiz gibi kişisel bilgiler yazmayın. Planı ve notunuzu hesabınızda saklarız; planı istediğiniz zaman silebilirsiniz. Hesabınızı silerseniz planlarınız da silinir; yalnızca isteğin zamanı, maliyeti ve hesap numarası, içeriği olmadan kalır.',
+          'Nota adınız, telefonunuz ya da sağlık bilginiz gibi kişisel bilgiler yazmayın. Planı ve notunuzu hesabınızda saklarız; planı istediğiniz zaman silebilirsiniz. Planlayıcıya yazdıklarınız ve aldığınız cevaplar ayrıca 90 gün saklanır; Kitabe yöneticisi bunları kötüye kullanımı önlemek ve planlayıcıyı geliştirmek için görebilir. Hesabınızı silerseniz planlarınız ve bu kayıtlar da silinir; yalnızca isteğin zamanı, maliyeti ve hesap numarası, içeriği olmadan kalır.',
           'Yol tarifi başlattığınızda başlangıç konumunuz ve duraklar, rotayı hesaplamak için kendi sunucumuza gönderilir ve orada saklanmaz. İnternetten açılan harita görüntüleri OpenFreeMap\'ten yüklenir; bu hizmet IP adresinizi ve baktığınız bölgeyi görebilir.',
           'Telefona indirdiğiniz rotalar ve haritalar yalnızca telefonunuzda durur.',
         ],
@@ -178,7 +178,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Trip Planner and Directions',
         paragraphs: [
           'When you ask for an AI trip plan, the city, number of days, who you travel with, the kinds of places you like, your note and your current plan are sent through OpenRouter to an AI model (Anthropic Claude) to prepare the plan. Your name, email, account number and location are not sent. The servers of these services may be outside your country; we require providers that do not collect the data.',
-          'Please do not write personal details such as your name, phone number or health information in the note. We keep the plan and your note in your account, and you can delete a plan at any time. If you delete your account, your plans are deleted too; only the time and cost of each request and the account number remain, without its content.',
+          'Please do not write personal details such as your name, phone number or health information in the note. We keep the plan and your note in your account, and you can delete a plan at any time. What you write to the planner and the answers you get are also kept for 90 days; the Kitabe administrator can see them to prevent misuse and improve the planner. If you delete your account, your plans and these records are deleted too; only the time and cost of each request and the account number remain, without its content.',
           'When you start directions, your starting location and stops are sent to our own server to calculate the route and are not stored there. Online map images are loaded from OpenFreeMap, which may see your IP address and the area you are viewing.',
           'Routes and maps you download stay only on your phone.',
         ],
@@ -287,7 +287,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Планировщик поездок и маршруты',
         paragraphs: [
           'Когда вы просите составить план поездки с помощью ИИ, выбранный город, число дней, состав компании, любимые виды мест, ваша заметка и текущий план передаются через OpenRouter модели ИИ (Anthropic Claude), которая готовит план. Ваше имя, электронная почта, номер аккаунта и местоположение не передаются. Серверы этих сервисов могут находиться за пределами вашей страны; мы требуем использовать поставщиков, которые не собирают эти данные.',
-          'Не указывайте в заметке личные сведения, например имя, телефон или данные о здоровье. План и заметка хранятся в вашем аккаунте, план можно удалить в любой момент. При удалении аккаунта удаляются и планы; остаются только время и стоимость запроса и номер аккаунта, без содержания.',
+          'Не указывайте в заметке личные сведения, например имя, телефон или данные о здоровье. План и заметка хранятся в вашем аккаунте, план можно удалить в любой момент. Кроме того, ваши сообщения планировщику и его ответы хранятся 90 дней; администратор Kitabe может видеть их, чтобы предотвращать злоупотребления и улучшать планировщик. При удалении аккаунта удаляются и планы, и эти записи; остаются только время и стоимость запроса и номер аккаунта, без содержания.',
           'Когда вы запускаете навигацию, начальная точка и остановки передаются на наш собственный сервер для расчёта маршрута и там не сохраняются. Изображения онлайн-карты загружаются из OpenFreeMap; этот сервис может видеть ваш IP-адрес и просматриваемую область.',
           'Скачанные маршруты и карты хранятся только в вашем телефоне.',
         ],
@@ -394,7 +394,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'مخطط الرحلات والاتجاهات',
         paragraphs: [
           'عندما تطلب خطة رحلة بالذكاء الاصطناعي، تُرسل المدينة وعدد الأيام ومن يرافقك وأنواع الأماكن التي تحبها وملاحظتك وخطتك الحالية عبر OpenRouter إلى نموذج ذكاء اصطناعي (Anthropic Claude) لإعداد الخطة. لا يُرسل اسمك ولا بريدك الإلكتروني ولا رقم حسابك ولا موقعك. قد تكون خوادم هذه الخدمات خارج بلدك، ونشترط استخدام مزودين لا يجمعون هذه البيانات.',
-          'يُرجى عدم كتابة معلومات شخصية في الملاحظة مثل اسمك أو رقم هاتفك أو معلوماتك الصحية. نحفظ الخطة وملاحظتك في حسابك، ويمكنك حذف الخطة في أي وقت. إذا حذفت حسابك تُحذف خططك أيضًا، ولا يبقى سوى وقت الطلب وتكلفته ورقم الحساب من دون المحتوى.',
+          'يُرجى عدم كتابة معلومات شخصية في الملاحظة مثل اسمك أو رقم هاتفك أو معلوماتك الصحية. نحفظ الخطة وملاحظتك في حسابك، ويمكنك حذف الخطة في أي وقت. كما يُحفظ ما تكتبه للمخطط وما تتلقاه من إجابات لمدة 90 يومًا، ويمكن لمدير Kitabe الاطلاع عليه لمنع إساءة الاستخدام وتحسين المخطط. إذا حذفت حسابك تُحذف خططك وهذه السجلات أيضًا، ولا يبقى سوى وقت الطلب وتكلفته ورقم الحساب من دون المحتوى.',
           'عند بدء الاتجاهات، يُرسل موقع انطلاقك ومحطاتك إلى خادمنا الخاص لحساب المسار، ولا تُحفظ هناك. تُحمّل صور الخريطة عبر الإنترنت من OpenFreeMap، وقد ترى هذه الخدمة عنوان IP الخاص بك والمنطقة التي تعرضها.',
           'تبقى المسارات والخرائط التي تنزّلها على هاتفك فقط.',
         ],
