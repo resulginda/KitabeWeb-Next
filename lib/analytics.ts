@@ -3,10 +3,14 @@ type AnalyticsWindow = Window & {
   umami?: { track: (name: string, data?: Record<string, string>) => void };
 };
 
-/** Olayı kendi panelimize (Umami) ve izin verildiyse GA4'e yollar. Yüklenmemiş araç sessizce atlanır. */
+/** Olayı kendi panelimize (Umami) ve izin verildiyse GA4'e yollar. Yüklenmemiş araç sessizce atlanır; ölçüm hatası girişi bozmaz. */
 export function trackEvent(name: string, params?: Record<string, string>): void {
   if (typeof window === 'undefined') return;
   const w = window as AnalyticsWindow;
-  w.gtag?.('event', name, params);
-  w.umami?.track(name, params);
+  try {
+    w.gtag?.('event', name, params);
+    if (typeof w.umami?.track === 'function') w.umami.track(name, params);
+  } catch (e) {
+    console.warn('Ölçüm gönderilemedi:', e);
+  }
 }

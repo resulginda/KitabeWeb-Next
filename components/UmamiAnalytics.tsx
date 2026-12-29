@@ -10,8 +10,9 @@ const WEBSITE_ID = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ?? '10c69709-aea4-4f
  * Chrome gibi görünen botlar sayfayı açıp hiçbir şey yapmadan çıkıyor, onlar sayılmaz.
  */
 export function UmamiAnalytics() {
+  // id "umami" olmamalı: tarayıcı o etiketi window.umami yapar, sayaç da kendini kuramaz
   return (
-    <Script id="umami" strategy="lazyOnload">
+    <Script id="umami-loader" strategy="lazyOnload">
       {`
         (function () {
           try {
