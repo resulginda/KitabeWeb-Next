@@ -57,6 +57,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Ziyaretler ve Gezi Günlüğü',
         paragraphs: [
           'Bir yerde damga aldığınızda yeri, tarihi ve o anki konumunuzu kaydederiz. Konum, gerçekten orada olduğunuzu doğrulamak için kullanılır.',
+          'Size yakın yerleri önerebilmek için yaşadığınız ili seçmenizi isteyebiliriz. Yalnızca seçtiğiniz ilin adını saklarız; konum izni verdiyseniz ili telefonunuz bulup önerir, tam konumunuz bu özellik için sunucuya gönderilmez. Seçiminizi Bildirim Ayarları ekranından değiştirebilir veya kaldırabilirsiniz.',
           'Gezi günlüğüne not ve fotoğraf eklemek isteğe bağlıdır. Bunları uygulamada yalnızca siz görürsünüz; başka kullanıcılara gösterilmez ve reklam için kullanılmaz. Bir paylaşım kartı oluşturup gönderirseniz, karttaki bilgileri seçtiğiniz kişiler veya uygulamalar da görür.',
           'Günlük kayıtları kendi sunucumuzda, yedekleri ise en fazla 14 gün boyunca Cloudflare depolama hizmetinde saklanır. Fotoğrafın içindeki konum ve cihaz bilgisi, fotoğraf kaydedilmeden önce silinir.',
           'Notu ve fotoğrafı istediğiniz zaman günlükten silebilirsiniz. Hesabınızı silerseniz hepsi silinir; yedek kopyalardakiler yedeklerin süresi dolunca silinir.',
@@ -157,6 +158,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Visits and Travel Diary',
         paragraphs: [
           'When you collect a stamp at a place, we record the place, the date and your location at that moment. The location is used to check that you were really there.',
+          'We may ask which province you live in so that we can suggest places near you. We store only the name of the province you choose; if you allowed location access, your phone works out the province and suggests it, and your exact location is not sent to the server for this feature. You can change or clear your choice in Notification Settings.',
           'Adding notes and photos to the travel diary is optional. In the app, only you can see them; they are not shown to other users or used for advertising. If you create and send a share card, the people or apps you choose will also see what is on the card.',
           'Diary entries are stored on our own server, and backup copies are kept in Cloudflare storage for up to 14 days. Location and device details inside a photo are removed before the photo is saved.',
           'You can delete a note or photo from the diary at any time. If you delete your account, all of them are deleted; copies in backups are deleted when the backups expire.',
@@ -256,6 +258,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'Посещения и дневник путешествий',
         paragraphs: [
           'Когда вы получаете штамп, мы сохраняем место, дату и ваше местоположение в этот момент. Местоположение нужно, чтобы проверить, что вы действительно были там.',
+          'Мы можем спросить, в какой провинции вы живёте, чтобы предлагать места рядом с вами. Мы храним только название выбранной провинции; если доступ к местоположению разрешён, телефон сам определяет и предлагает её, а точное местоположение для этой функции на сервер не отправляется. Изменить или убрать выбор можно в настройках уведомлений.',
           'Добавлять в дневник заметки и фотографии необязательно. В приложении их видите только вы: они не показываются другим пользователям и не используются для рекламы. Если вы создадите карточку и отправите её, её содержимое увидят и те люди или приложения, которые вы выбрали.',
           'Записи дневника хранятся на нашем собственном сервере, а резервные копии — до 14 дней в хранилище Cloudflare. Сведения о местоположении и устройстве удаляются из фотографии до её сохранения.',
           'Заметку или фотографию можно удалить из дневника в любое время. При удалении аккаунта удаляются все записи; копии в резервных архивах удаляются по окончании срока их хранения.',
@@ -353,6 +356,7 @@ export const PRIVACY_CONTENT: LegalContentMap = {
         title: 'الزيارات ومذكرات السفر',
         paragraphs: [
           'عندما تحصل على ختم في مكان ما نسجل المكان والتاريخ وموقعك في تلك اللحظة. ويُستخدم الموقع للتحقق من أنك كنت هناك فعلًا.',
+          'قد نسألك عن الولاية التي تعيش فيها كي نقترح أماكن قريبة منك. نحفظ اسم الولاية التي تختارها فقط؛ وإذا سمحت بالوصول إلى الموقع يحددها هاتفك ويقترحها، ولا يُرسل موقعك الدقيق إلى الخادم لهذه الميزة. يمكنك تغيير اختيارك أو إزالته من إعدادات الإشعارات.',
           'إضافة الملاحظات والصور إلى مذكرات السفر اختيارية. ولا يراها في التطبيق أحد سواك، فلا تُعرض على مستخدمين آخرين ولا تُستخدم للإعلانات. وإذا أنشأت بطاقة مشاركة وأرسلتها فسيرى محتواها أيضًا الأشخاص أو التطبيقات التي اخترتها.',
           'تُحفظ المذكرات على خادمنا الخاص، وتُحفظ نسخها الاحتياطية في خدمة تخزين Cloudflare لمدة لا تتجاوز 14 يومًا. وتُحذف من الصورة بيانات الموقع والجهاز قبل حفظها.',
           'يمكنك حذف أي ملاحظة أو صورة من المذكرات في أي وقت. وإذا حذفت حسابك حُذفت كلها، أما النسخ الاحتياطية فتُحذف عند انتهاء مدة حفظها.',
